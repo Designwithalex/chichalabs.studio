@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Rediseño de la web de GABA — Propuesta ChichaLabs</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Presupuesto orientativo: rediseño completo de gabaservices.com con sistema de diseño propio, animaciones y UX pensada para convertir. Incluye la web ya rediseñada para recorrer.">
+  <meta name="theme-color" content="#0A0A0B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rediseño de la web de GABA — Propuesta ChichaLabs">
+  <meta property="og:description" content="Rediseño completo de gabaservices.com, con la web nueva lista para recorrer.">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://chichalabs.studio/propuestas/gaba-web-k9eh2x/">
+  <meta property="og:image" content="https://chichalabs.studio/propuestas/gaba-web-k9eh2x/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css?v=20260820">
+  <link rel="stylesheet" href="/propuestas/propuesta.css?v=20261026d">
+  <style>
+    .demo-card { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-6); align-items: center; }
+    .demo-card img, .demo-shots img { height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+    .demo-card img { width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,.08); display: block; }
+    .demo-shots { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-6); }
+    .demo-shots figure { margin: 0; }
+    .demo-shots img { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); display: block; }
+    .demo-shots figcaption { font-size: .75rem; opacity: .6; margin-top: .5rem; }
+    @media (max-width: 760px) { .demo-card, .demo-shots { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">[ CHICHALABS ]<small>STUDIO</small></span>
+    <nav class="toc mono" id="toc" aria-label="Secciones">
+      <a href="#demo">La web nueva</a>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#sistema">Diseño y UX</a>
+      <a href="#alcance">Alcance</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#inversion">Inversión</a>
+    </nav>
+    <a class="dl-mini mono" href="GABA-Web_Propuesta-26_ChichaLabs.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PDF</span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="toc"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- 01 · Portada -->
+  <section class="cover">
+    <div class="wrap">
+      <p class="cover-num mono">Propuesta N.º 26</p>
+      <span class="chip mono">[ Presupuesto orientativo ]</span>
+      <h1>Rediseño de la web de <span class="accent">GABA</span></h1>
+      <p class="lead">Con el mismo contenido de hoy, una web nueva: más clara y elegante, más fácil de recorrer y pensada para que una empresa que llega desde Google termine pidiendo una consulta. No es un boceto: ya está armada y se puede recorrer.</p>
+      <dl class="meta">
+        <div><dt class="mono">Cliente</dt><dd>GABA Servicios Migratorios</dd></div>
+        <div><dt class="mono">Fecha</dt><dd>11 / 12 / 2026</dd></div>
+        <div><dt class="mono">Plazo</dt><dd>4 semanas</dd></div>
+        <div><dt class="mono">Validez</dt><dd>15 días</dd></div>
+      </dl>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+        <a class="btn" href="demo/" target="_blank" rel="noopener">Ver la web rediseñada →</a>
+        <a class="btn btn-ghost dl" href="GABA-Web_Propuesta-26_ChichaLabs.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar propuesta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · La web nueva -->
+  <section class="sec" id="demo">
+    <div class="wrap">
+      <div class="sec-head mono"><span>GABA · Presupuesto orientativo</span><span>02 / La web nueva</span></div>
+      <p class="eyebrow mono">Recorrela</p>
+      <h2>La web ya está hecha, para que la vean funcionando</h2>
+      <p class="intro">En vez de mostrar imágenes sueltas, armamos el rediseño completo con su contenido real: inicio, empresas, personas, nosotros, contacto y las páginas legales. Se puede recorrer desde la compu y desde el celular. Los textos los ordenamos y acortamos, pero no inventamos nada: todo sale de su web actual.</p>
+
+      <div class="demo-card card lg hl">
+        <img src="shots/home-desktop.webp" alt="Inicio de la web rediseñada de GABA en escritorio" width="1440" height="900" loading="lazy">
+        <div>
+          <p class="label mono">Demo navegable</p>
+          <h3>gaba · rediseño</h3>
+          <p>Cinco páginas y dos legales, con el sistema de diseño nuevo, animaciones y el formulario de contacto funcionando (en la demo no envía datos).</p>
+          <ul class="checks">
+            <li>Abrila en el celular: está pensada primero para pantallas chicas</li>
+            <li>Probá el formulario vacío para ver cómo guía los errores</li>
+            <li>Una barra abajo indica que es una propuesta; se puede cerrar</li>
+          </ul>
+          <a class="btn" href="demo/" target="_blank" rel="noopener" style="margin-top:1rem">Abrir la demo →</a>
+        </div>
+      </div>
+
+      <div class="demo-shots">
+        <figure><img src="shots/empresas-desktop.webp" alt="Página de soluciones para empresas rediseñada" width="1440" height="900" loading="lazy"><figcaption>Empresas</figcaption></figure>
+        <figure><img src="shots/contacto-desktop.webp" alt="Página de contacto rediseñada con formulario" width="1440" height="900" loading="lazy"><figcaption>Contacto</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Diagnóstico -->
+  <section class="sec" id="diagnostico">
+    <div class="wrap">
+      <div class="sec-head mono"><span>GABA · Presupuesto orientativo</span><span>03 / Diagnóstico</span></div>
+      <p class="eyebrow mono">Punto de partida</p>
+      <h2>Una buena base, con cosas para mejorar</h2>
+      <p class="intro">La web actual tiene lo importante: buen contenido, cifras fuertes, clientes de primer nivel y una estética prolija. Lo que proponemos es aprovechar mejor todo eso. Estos son los puntos que encontramos.</p>
+
+      <div class="grid g3">
+        <article class="card">
+          <p class="tag mono">/01 · Mensaje</p>
+          <h4>El titular principal está en inglés</h4>
+          <p>La home abre con “Immigration, Mobility &amp; Landing” y dos párrafos largos. Quien llega tarda en entender qué hace GABA y por dónde seguir.</p>
+        </article>
+        <article class="card">
+          <p class="tag mono">/02 · Lenguaje</p>
+          <h4>Nombres de servicios sin traducir</h4>
+          <p>Muchos servicios se llaman en inglés (Business Landing, Nomad &amp; Remote Landing) sin explicar para quién son. Para alguien de RR.HH. local, eso es un paso más para entender.</p>
+        </article>
+        <article class="card">
+          <p class="tag mono">/03 · Tono</p>
+          <h4>Dos registros distintos</h4>
+          <p>Algunas páginas hablan de “vos” (“Contanos”) y otras de “usted” (“Comience su radicación”). Unificarlo hace que el sitio se sienta de una sola marca.</p>
+        </article>
+        <article class="card">
+          <p class="tag mono">/04 · Lectura</p>
+          <h4>Bloques de texto densos</h4>
+          <p>Las páginas de servicios tienen mucha información con poca jerarquía. Cuesta encontrar rápido qué incluye cada servicio.</p>
+        </article>
+        <article class="card">
+          <p class="tag mono">/05 · SEO</p>
+          <h4>La misma descripción en seis páginas</h4>
+          <p>Inicio, empresas, personas y contacto comparten la descripción para Google. Cada página debería tener la suya para posicionar mejor.</p>
+        </article>
+        <article class="card">
+          <p class="tag mono">/06 · Contacto</p>
+          <h4>El mail es de otro dominio</h4>
+          <p>El mail publicado es de <strong>gabagestiones.com.ar</strong> y la web es <strong>gabaservices.com</strong>. Se resuelve junto con el traspaso de dominio de la propuesta 25.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Diseño y UX -->
+  <section class="sec" id="sistema">
+    <div class="wrap">
+      <div class="sec-head mono"><span>GABA · Presupuesto orientativo</span><span>04 / Diseño y UX</span></div>
+      <p class="eyebrow mono">Qué cambia</p>
+      <h2>Un sistema de diseño minimalista y editorial</h2>
+      <p class="intro">Mantenemos lo que ya es de GABA (el logo, el azul de marca, el dorado y el Palacio Barolo) y lo llevamos a un lenguaje más sobrio y premium, a la altura de los clientes que muestra.</p>
+
+      <div class="grid g2">
+        <article class="card lg">
+          <h3 style="font-size:1.25rem">Sistema de diseño</h3>
+          <ul class="checks">
+            <li><strong>Paleta:</strong> fondo marfil, el azul de marca y el dorado para detalles</li>
+            <li><strong>Tipografía:</strong> una sans moderna para titulares y una serif itálica para los acentos</li>
+            <li><strong>Componentes:</strong> botones, tarjetas, listas de servicios, cifras, pasos, preguntas frecuentes y formularios, todos con el mismo lenguaje</li>
+            <li><strong>Documentado:</strong> el sistema queda escrito para sumar páginas sin perder coherencia</li>
+          </ul>
+        </article>
+        <article class="card lg">
+          <h3 style="font-size:1.25rem">Animaciones que acompañan</h3>
+          <ul class="checks">
+            <li>Titulares que entran línea por línea</li>
+            <li>Imágenes que se descubren al llegar y un parallax suave</li>
+            <li>Cifras con contador (25+, 80+, 8.500+, 18.200+)</li>
+            <li>Logos de clientes en movimiento continuo</li>
+            <li>Si la persona pidió “reducir movimiento” en su dispositivo, se desactivan</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="eyebrow mono sub">Heurísticas de usabilidad que cumple</p>
+      <table class="compare">
+        <thead>
+          <tr><th class="mono">Principio</th><th class="mono"><span class="long">Cómo lo resolvemos</span><span class="short">Cómo</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Saber dónde estoy</td><td style="color:inherit;width:60%">Menú con la página actual marcada y títulos que ubican</td></tr>
+          <tr><td>Hablar el idioma del cliente</td><td style="color:inherit;width:60%">Titulares que dicen el beneficio; los nombres en inglés van con su explicación</td></tr>
+          <tr><td>Siempre una salida</td><td style="color:inherit;width:60%">Consulta y WhatsApp a un toque desde cualquier página</td></tr>
+          <tr><td>Consistencia</td><td style="color:inherit;width:60%">Mismos componentes y el mismo tono en todo el sitio</td></tr>
+          <tr><td>Prevenir y explicar errores</td><td style="color:inherit;width:60%">El formulario avisa en el momento qué falta y cómo corregirlo</td></tr>
+          <tr><td>Reconocer antes que recordar</td><td style="color:inherit;width:60%">Cada servicio dice para quién es y qué incluye; el contacto llega con el tipo de consulta elegido</td></tr>
+          <tr><td>Minimalismo</td><td style="color:inherit;width:60%">Una idea por sección, textos más cortos, mucho aire</td></tr>
+          <tr><td>Accesibilidad (WCAG 2.2 AA)</td><td style="color:inherit;width:60%">Contraste, navegación con teclado, textos alternativos y botones de buen tamaño</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 05 · Alcance -->
+  <section class="sec" id="alcance">
+    <div class="wrap">
+      <div class="sec-head mono"><span>GABA · Presupuesto orientativo</span><span>05 / Alcance</span></div>
+      <p class="eyebrow mono">Qué incluye</p>
+      <h2>Toda la web, en español e inglés</h2>
+      <p class="intro">La demo muestra la versión en español. El proyecto incluye pasar todo a la versión en inglés que ya tienen y dejarlo publicado en su dominio.</p>
+
+      <div class="grid g3">
+        <article class="card"><p class="tag mono">/01 · Inicio</p><h4>Home</h4><p>Propuesta de valor clara, los dos caminos (empresas y personas), cifras, clientes y servicios.</p></article>
+        <article class="card"><p class="tag mono">/02 · Empresas</p><h4>Soluciones para empresas</h4><p>Cada servicio con su propia sección, para quién es y qué incluye, y los complementarios.</p></article>
+        <article class="card"><p class="tag mono">/03 · Personas</p><h4>Personas y familias</h4><p>Un selector por situación (estudio, trabajo remoto, rentistas, salida del país) que lleva directo al servicio.</p></article>
+        <article class="card"><p class="tag mono">/04 · Nosotros</p><h4>Trayectoria</h4><p>Historia desde 1999, valores, ISO 9001 y el Palacio Barolo como imagen de marca.</p></article>
+        <article class="card"><p class="tag mono">/05 · Contacto</p><h4>Consulta</h4><p>Formulario simple con validación, WhatsApp, dirección y horario. Llega al mail del dominio nuevo.</p></article>
+        <article class="card"><p class="tag mono">/06 · Legales</p><h4>Términos y calidad</h4><p>Términos y condiciones y política de calidad, en un formato cómodo para leer.</p></article>
+      </div>
+
+      <div class="grid g2 sub" style="margin-top: var(--space-4)">
+        <article class="card lg">
+          <h3 style="font-size:1.25rem">Técnico y SEO</h3>
+          <ul class="checks">
+            <li>Sitio estático muy rápido, sin plugins que mantener</li>
+            <li>Título y descripción propios en cada página, versión en inglés vinculada para Google</li>
+            <li>Imágenes optimizadas (WebP) y carga diferida</li>
+            <li>Vista previa al compartir en WhatsApp y LinkedIn</li>
+            <li>Redirecciones desde las URLs actuales para no perder posicionamiento</li>
+          </ul>
+        </article>
+        <article class="card lg">
+          <h3 style="font-size:1.25rem">Publicación</h3>
+          <ul class="checks">
+            <li>Se publica en su hosting / AWS actual, coordinado con quien lo administra hoy</li>
+            <li>El formulario envía al mail del dominio nuevo (se integra con la propuesta 25)</li>
+            <li>Google Analytics y Search Console configurados</li>
+            <li>Guía corta para el equipo</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="card note" style="margin-top: var(--space-4)">
+        <p><strong>Panel de carga (opcional).</strong> Sin panel, los cambios de texto los hacemos nosotros por hora y la web queda más simple y segura. Si prefieren editar ustedes servicios, textos y cifras, sumamos un panel de carga propio como adicional (<a href="#inversion">ver inversión</a>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · Proceso -->
+  <section class="sec" id="proceso">
+    <div class="wrap">
+      <div class="sec-head mono"><span>GABA · Presupuesto orientativo</span><span>06 / Proceso</span></div>
+      <p class="eyebrow mono">Cómo trabajamos</p>
+      <h2>Cuatro semanas, partiendo de una demo que ya existe</h2>
+      <p class="intro">Como el diseño ya está avanzado, arrancamos revisando la demo juntos en lugar de empezar de cero.</p>
+
+      <div class="steps">
+        <div class="step">
+          <p class="when mono">Semana 1<span>Revisión</span></p>
+          <div>
+            <h4>Recorremos la demo y anotamos ajustes</h4>
+            <p>Revisamos textos, servicios, imágenes y prioridades. Si tienen fotos propias del equipo o de la oficina, las sumamos.</p>
+            <ul class="checks"><li><strong>Reunión de revisión:</strong> feedback sobre la demo y aprobación del diseño</li></ul>
+          </div>
+        </div>
+        <div class="step">
+          <p class="when mono">Semana 2<span>Ajustes</span></p>
+          <div>
+            <h4>Ajustes y versión en inglés</h4>
+            <p>Aplicamos los cambios, armamos todas las páginas en inglés y conectamos el formulario. Si eligen el panel, lo armamos acá.</p>
+          </div>
+        </div>
+        <div class="step">
+          <p class="when mono">Semana 3<span>Publicación</span></p>
+          <div>
+            <h4>SEO, redirecciones y salida a producción</h4>
+            <p>Configuramos el SEO, las redirecciones y la analítica, y publicamos en su dominio coordinando con su hosting.</p>
+          </div>
+        </div>
+        <div class="step">
+          <p class="when mono">Semana 4<span>Cierre</span></p>
+          <div>
+            <h4>Ajuste fino y entrega</h4>
+            <p>Revisamos velocidad, accesibilidad y cómo se ve en distintos celulares. Entregamos accesos y la guía.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top: var(--space-6)">
+        <div class="card note"><p><strong>Ajustes sin cargo.</strong> Todo cambio dentro del alcance de esta propuesta, o cualquier feedback que hayamos interpretado mal, lo corregimos sin costo extra.</p></div>
+        <div class="card"><p><strong>Fuera del alcance:</strong> se cotiza por hora a <span class="accent">USD 25</span>, siempre con un estimado previo para que lo aprueben antes de hacerlo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · Inversión -->
+  <section class="sec" id="inversion">
+    <div class="wrap">
+      <div class="sec-head mono"><span>GABA · Presupuesto orientativo</span><span>07 / Inversión</span></div>
+      <p class="eyebrow mono">Inversión</p>
+      <h2>Valores y condiciones</h2>
+      <p class="intro">Es una propuesta aparte de la de prospección automatizada (N.º 25): se puede contratar sola o junto con aquella.</p>
+
+      <div class="prices">
+        <div class="prow">
+          <div><h4>Rediseño completo de la web</h4><p>Diseño, desarrollo en español e inglés, SEO, publicación y ajuste final</p></div>
+          <div class="amt"><b>$ 900.000</b><span class="mono">ARS · Pago único</span></div>
+        </div>
+        <div class="prow">
+          <div><h4>Panel de carga (opcional)</h4><p>Para que el equipo edite textos, servicios y cifras sin tocar código</p></div>
+          <div class="amt"><b>$ 300.000</b><span class="mono">ARS · Adicional</span></div>
+        </div>
+        <div class="prow">
+          <div><h4>Hosting</h4><p>Se usa el que ya tienen (hosting / AWS)</p></div>
+          <div class="amt"><b>Sin cargo</b><span class="mono">Ya contratado</span></div>
+        </div>
+        <div class="prow">
+          <div><h4>Horas fuera de alcance</h4><p>Páginas, funciones o cambios que no estén en esta propuesta</p></div>
+          <div class="amt"><b>USD 25</b><span class="mono">Por hora</span></div>
+        </div>
+      </div>
+
+      <p class="eyebrow mono sub">Forma de pago</p>
+      <div class="grid g2">
+        <div class="card lg"><p class="pct">50%</p><h4>Al aprobar la propuesta</h4><p>Con este pago reservamos la agenda y agendamos la revisión de la demo.</p></div>
+        <div class="card lg"><p class="pct">50%</p><h4>En la entrega</h4><p>Con la web publicada en su dominio y los accesos entregados.</p></div>
+      </div>
+
+      <div class="grid g2" style="margin-top: var(--space-6)">
+        <div>
+          <p class="list-title">No incluye</p>
+          <ul class="dashes">
+            <li>Fotografía profesional y redacción de textos nuevos</li>
+            <li>Traducción de contenido nuevo (la versión en inglés parte de la que ya tienen)</li>
+            <li>Páginas o secciones nuevas fuera de las listadas</li>
+            <li>Funciones nuevas después de la entrega</li>
+          </ul>
+        </div>
+        <div>
+          <p class="list-title">A tener en cuenta</p>
+          <ul class="dashes">
+            <li>Presupuesto orientativo, válido por 15 días</li>
+            <li>La demo usa el contenido actual de su web; el contenido final se cierra en la revisión</li>
+            <li>Necesitamos acceso al hosting y a los DNS para publicar</li>
+            <li>Los plazos corren desde el primer pago y los accesos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card lg cta">
+        <div>
+          <h3>¿Les gustó?</h3>
+          <p>Recorran la demo y agendamos la revisión esta semana.</p>
+          <p class="contact">chichalabs.studio · <a href="https://instagram.com/chichalabs" target="_blank" rel="noopener">@chichalabs</a></p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" href="https://wa.me/5491130078640?text=Hola%20Ale%2C%20vi%20la%20propuesta%20N.%C2%BA%2026%20y%20quiero%20avanzar." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.73C28.79 8.7 23.07 3 16.04 3Zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.4a10.53 10.53 0 0 1-1.62-5.6c0-5.84 4.75-10.58 10.6-10.58a10.58 10.58 0 0 1 10.6 10.6c0 5.84-4.75 10.59-10.55 10.59Zm5.8-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.94-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>WhatsApp +54 9 11 3007-8640</a>
+          <a class="btn btn-ghost" href="demo/" target="_blank" rel="noopener">Ver la web rediseñada →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot mono">
+  <div class="wrap"><span>Alejandro Acosta · ChichaLabs Studio</span><span>Buenos Aires · 2026</span></div>
+</footer>
+
+<div class="wa-float" id="wa-float">
+  <p class="wa-note" aria-hidden="true">¿Querés avanzar con la propuesta?<br>Contactame acá
+    <svg class="wa-arrow" viewBox="0 0 120 90"><path d="M8 10c30 4 62 16 78 40 6 9 9 17 10 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M84 66l12 13 9-17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </p>
+  <a class="wa-btn" href="https://wa.me/5491130078640?text=Hola%20Ale%2C%20vi%20la%20propuesta%20N.%C2%BA%2026%20y%20quiero%20avanzar." target="_blank" rel="noopener" aria-label="Contactame por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.73C28.79 8.7 23.07 3 16.04 3Zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.4a10.53 10.53 0 0 1-1.62-5.6c0-5.84 4.75-10.58 10.6-10.58a10.58 10.58 0 0 1 10.6 10.6c0 5.84-4.75 10.59-10.55 10.59Zm5.8-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.94-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg><span>Contactame</span></a>
+</div>
+
+<script>
+  // Menú hamburguesa (sólo se ve en celular).
+  (function () {
+    var bar = document.querySelector('.topbar');
+    var btn = bar.querySelector('.menu-btn');
+    function set(open) {
+      bar.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    }
+    btn.addEventListener('click', function () { set(!bar.classList.contains('open')); });
+    bar.querySelectorAll('.toc a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  })();
+
+  // La nota escrita a mano se ve en la portada y al llegar a la inversión; en el medio molesta.
+  (function () {
+    var f = document.getElementById('wa-float');
+    var seen = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[e.target.id || 'cover'] = e.isIntersecting; });
+      f.classList.toggle('quiet', !(seen.cover || seen.inversion));
+    }, { threshold: 0.15 });
+    io.observe(document.querySelector('.cover'));
+    io.observe(document.getElementById('inversion'));
+  })();
+</script>
+
+</body>
+</html>

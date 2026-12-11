@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GABA Servicios Migratorios — Inmigración, movilidad y landing en Argentina</title>
+  <meta name="description" content="Gestión migratoria, relocación y soft landing para empresas, ejecutivos y familias en Argentina y LATAM. Desde 1999, con calidad certificada ISO 9001.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#061426">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/gaba.css?v=2">
+  <script src="js/gaba.js?v=2" defer></script>
+  <style>
+    /* Home — ajustes puntuales sobre gaba.css */
+    .hero-par { position: absolute; inset: -9% 0; will-change: transform; }
+    .hero .h1 { max-width: 13ch; margin-top: var(--s-5); }
+    .hero .lead { margin-top: var(--s-5); max-width: 52ch; }
+    .hero .btn-row { margin-top: var(--s-6); }
+    .hero-meta { list-style: none; }
+    .hero-meta li { display: inline-flex; gap: var(--s-2); align-items: baseline; }
+    .hero-meta li + li::before { content: ""; width: 4px; height: 4px; border-radius: 999px; background: var(--gold-500); align-self: center; margin-right: var(--s-4); }
+    .hero-meta { gap: var(--s-4); }
+    @media (max-width: 560px) { .hero-meta { flex-direction: column; gap: var(--s-2); margin-top: var(--s-6); } .hero-meta li + li::before { display: none; } }
+
+    .statement { max-width: 20ch; }
+    .audience { margin-top: var(--s-4); }
+
+    /* Dos caminos */
+    .paths { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+    .path {
+      position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+      min-height: clamp(26rem, 18rem + 22vw, 40rem); padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+      border-radius: var(--radius-lg); overflow: hidden; isolation: isolate;
+      color: var(--ivory-50); text-decoration: none; background: var(--navy-900);
+    }
+    .path-media { position: absolute; inset: 0; z-index: -1; background: var(--navy-900); }
+    .path-media img { width: 100%; height: 100%; object-fit: cover; }
+    .path-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--navy-950) 15%, transparent) 0%, color-mix(in srgb, var(--navy-950) 40%, transparent) 25%, color-mix(in srgb, var(--navy-950) 86%, transparent) 55%, color-mix(in srgb, var(--navy-950) 95%, transparent) 100%);
+    }
+    /* Máscara: la resuelve el ::after global de gaba.css; acá solo entra el texto después */
+    .js .path[data-reveal="mask"] .path-body { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); transition-delay: calc(var(--delay, 0s) + .6s); }
+    .js .path[data-reveal="mask"].is-in .path-body { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .path .path-body { opacity: 1 !important; transform: none !important; } }
+    .js .path[data-reveal="mask"].is-in img { transition: transform 1.2s var(--ease-out); }
+    .js .path[data-reveal="mask"].is-in:hover img { transform: scale(1.05); }
+    .path-body { display: grid; gap: var(--s-4); max-width: 30rem; }
+    .path-num { font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; color: var(--gold-500); }
+    .path-title { font-size: var(--fs-h2); }
+    .path-title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+    .path-text { color: rgba(245, 242, 236, .82); }
+    .path-cta {
+      display: inline-flex; align-items: center; gap: var(--s-3); justify-self: start; margin-top: var(--s-3);
+      min-height: 48px; padding: 0 var(--s-5); border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35);
+      font-size: var(--fs-sm); font-weight: 500; transition: background-color .4s, color .4s, border-color .4s;
+    }
+    .path-cta svg { width: 16px; height: 16px; transition: transform .4s var(--ease-out); }
+    .path:hover .path-cta { background: var(--ivory-50); color: var(--navy-950); border-color: var(--ivory-50); }
+    .path:hover .path-cta svg { transform: translate(3px, -3px); }
+    .path:focus-visible { outline: 2px solid var(--navy-800); outline-offset: 4px; }
+    @media (max-width: 760px) { .paths { grid-template-columns: 1fr; } .path { min-height: 26rem; } }
+
+    /* Clientes */
+    .clients { margin-top: clamp(4rem, 3rem + 4vw, 7rem); }
+
+    /* Por qué GABA */
+    .media-par { position: absolute; inset: -12% 0; background: var(--navy-900); }
+    .why { display: grid; gap: var(--s-6); align-content: start; padding-top: var(--s-4); }
+    .values { list-style: none; border-top: 1px solid var(--line); }
+    .values li { display: flex; align-items: baseline; gap: var(--s-5); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -.02em; }
+    .v-num { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--gold-600); width: 1.5rem; }
+    .why .link-arrow { justify-self: start; }
+
+    /* FAQ y CTA */
+    .faq summary { min-height: 44px; }
+    .faq summary > span { flex: 1; }
+    .faq-body a { color: var(--navy-800); }
+    .cta-band .eyebrow { margin-bottom: var(--s-6); }
+    .cta-band .display { max-width: 12ch; }
+    .cta-lead { margin-top: var(--s-6); }
+    .cta-meta { margin-top: var(--s-6); color: var(--text-3); }
+  </style>
+</head>
+<!-- body.header-light: usar SOLO si la página arranca con .hero--light (fondo claro) -->
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="GABA Servicios Migratorios, ir al inicio">
+      <img class="logo-light" src="img/gaba-logo-white.png" alt="" width="812" height="224">
+      <img class="logo-dark" src="img/gaba-logo-blue.png" alt="" width="812" height="224">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="empresas.html">Empresas</a>
+      <a href="personas.html">Personas</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" aria-label="Idioma">
+        <a href="#" aria-current="true" lang="es">ES</a>
+        <span class="lang-soon" lang="en" title="La versión en inglés está incluida en el proyecto">EN</span>
+      </div>
+      <a class="btn" href="contacto.html">Agendar consulta</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+  <nav aria-label="Principal móvil">
+    <ul>
+      <li><a href="index.html" aria-current="page">Inicio</a></li>
+      <li><a href="empresas.html">Empresas</a></li>
+      <li><a href="personas.html">Personas</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+  <div class="mobile-foot">
+    <a class="btn btn--gold btn--lg" href="contacto.html">Agendar consulta</a>
+    <p>+54 9 11 3700-2394 · Lun a Vie, 8 a 17 h</p>
+    <p class="lang"><a href="#" aria-current="true" lang="es">ES</a><span class="lang-soon" lang="en" title="La versión en inglés está incluida en el proyecto">EN</span></p>
+  </div>
+</div>
+
+<main id="contenido">
+
+  <!-- 1. Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <div class="hero-par" data-parallax="0.12">
+        <img src="img/barolo.webp" alt="" width="1920" height="1080" fetchpriority="high">
+      </div>
+    </div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-reveal="fade"><span lang="en">Immigration · Mobility · Landing</span></p>
+          <h1 class="h1" id="hero-title" data-split>Inmigración y movilidad en Argentina, con <em>previsibilidad</em></h1>
+          <p class="lead" data-reveal style="--delay:.35s">Acompañamos a empresas, ejecutivos y familias en cada etapa: gestión migratoria, relocación, radicación y continuidad, para que el talento esté disponible en tiempo y forma.</p>
+          <div class="btn-row" data-reveal style="--delay:.5s">
+            <a class="btn btn--gold btn--lg" href="contacto.html">Agendar consulta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn--ghost btn--lg" href="empresas.html">Soluciones para empresas</a>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#propuesta" data-reveal="fade" style="--delay:.8s"><i aria-hidden="true"></i>Descubrí más</a>
+      </div>
+      <ul class="hero-meta" data-reveal="fade" style="--delay:.7s">
+        <li><strong>Desde 1999</strong></li>
+        <li><strong>ISO 9001</strong> Sistema de Gestión de la Calidad</li>
+        <li><strong>Argentina y LATAM</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. Propuesta de valor -->
+  <section class="section" id="propuesta" aria-labelledby="propuesta-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Quiénes somos</p>
+        <h2 class="h2 statement" id="propuesta-title" data-split>Un socio local para gestionar el talento internacional, <em>de punta a punta</em></h2>
+      </div>
+      <div class="split split--even">
+        <p class="lead" data-reveal>Integramos inmigración, movilidad, radicación, cumplimiento normativo y apoyo al personal en una sola solución, alineada a los objetivos de cada organización.</p>
+        <div data-reveal style="--delay:.12s">
+          <p class="small muted">A quiénes acompañamos</p>
+          <ul class="chips audience" aria-label="A quiénes acompañamos">
+            <li class="chip">Empresas y equipos de RR.HH.</li>
+            <li class="chip">Startups y compañías en expansión</li>
+            <li class="chip">Organizaciones internacionales</li>
+            <li class="chip">Universidades y centros académicos</li>
+            <li class="chip">Empresas extranjeras que llegan al país</li>
+            <li class="chip">Ejecutivos, personas y familias</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Dos caminos -->
+  <section class="section section--alt" aria-labelledby="caminos-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Soluciones</p>
+        <h2 class="h2" id="caminos-title" data-split>¿Qué necesitás <em>resolver</em>?</h2>
+      </div>
+      <div class="paths">
+        <a class="path" href="empresas.html" data-reveal="mask">
+          <span class="path-media" aria-hidden="true"><img src="img/bg_empresas.webp" alt="" width="1024" height="1024" loading="lazy"></span>
+          <span class="path-body">
+            <span class="path-num">01 · Empresas</span>
+            <h3 class="path-title">Soluciones para <em>empresas</em></h3>
+            <p class="path-text">Gestión migratoria, movilidad internacional y <span lang="en">soft landing</span> (llegada asistida) para el talento y las operaciones en Argentina.</p>
+            <span class="path-cta">Ver soluciones para empresas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </a>
+        <a class="path" href="personas.html" data-reveal="mask" style="--delay:.15s">
+          <span class="path-media" aria-hidden="true"><img src="img/bg_personas.webp" alt="" width="1024" height="1024" loading="lazy"></span>
+          <span class="path-body">
+            <span class="path-num">02 · Personas y familias</span>
+            <h3 class="path-title">Soluciones para <em>personas y familias</em></h3>
+            <p class="path-text">Acompañamiento para instalarte, regularizar tu situación y mantener tu continuidad migratoria en Argentina.</p>
+            <span class="path-cta">Ver soluciones para personas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Cifras + clientes -->
+  <section class="section" aria-labelledby="cifras-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Trayectoria</p>
+        <h2 class="h2" id="cifras-title" data-split>Experiencia <em>comprobada</em> en movilidad e inmigración</h2>
+      </div>
+      <div class="stats" data-stagger>
+        <div class="stat">
+          <p class="stat-value" data-count="25"><span data-count-value>25</span><sup>+</sup></p>
+          <p class="stat-label">Años de experiencia</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value" data-count="80"><span data-count-value>80</span><sup>+</sup></p>
+          <p class="stat-label">Empresas acompañadas</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value" data-count="8500"><span data-count-value>8.500</span><sup>+</sup></p>
+          <p class="stat-label">Permisos gestionados</p>
+        </div>
+        <div class="stat">
+          <p class="stat-value" data-count="18200"><span data-count-value>18.200</span><sup>+</sup></p>
+          <p class="stat-label">Gestiones realizadas</p>
+        </div>
+      </div>
+    </div>
+    <div class="clients">
+      <div class="container">
+        <h3 class="clients-title" id="clientes-title">Empresas que confían en nosotros</h3>
+      </div>
+      <div class="marquee" style="--marquee-dur:80s">
+        <div class="marquee-track">
+          <img src="img/logos/dentons.png" alt="Dentons" width="300" height="109" loading="lazy">
+          <img class="is-sq" src="img/logos/mckinsey.png" alt="McKinsey" width="300" height="189" loading="lazy">
+          <img class="is-sq" src="img/logos/nissan.png" alt="Nissan" width="300" height="257" loading="lazy">
+          <img src="img/logos/lufthansa.png" alt="Lufthansa" width="300" height="53" loading="lazy">
+          <img src="img/logos/cognizant.png" alt="Cognizant" width="300" height="158" loading="lazy">
+          <img src="img/logos/kimberly-clark.png" alt="Kimberly-Clark" width="300" height="38" loading="lazy">
+          <img src="img/logos/infosys.png" alt="Infosys" width="300" height="120" loading="lazy">
+          <img src="img/logos/schaeffler.png" alt="Schaeffler" width="300" height="145" loading="lazy">
+          <img src="img/logos/gestamp.png" alt="Gestamp" width="300" height="54" loading="lazy">
+          <img src="img/logos/fresenius-kabi.png" alt="Fresenius Kabi" width="300" height="90" loading="lazy">
+          <img src="img/logos/spirax-sarco.png" alt="Spirax Sarco" width="300" height="65" loading="lazy">
+          <img src="img/logos/herrenknecht.png" alt="Herrenknecht" width="300" height="77" loading="lazy">
+          <img src="img/logos/netcracker.png" alt="Netcracker" width="300" height="50" loading="lazy">
+          <img src="img/logos/pluspetrol.png" alt="Pluspetrol" width="300" height="106" loading="lazy">
+          <img src="img/logos/rainbow.png" alt="Rainbow" width="300" height="106" loading="lazy">
+          <img src="img/logos/Goldwind_Logo.png" alt="Goldwind" width="2291" height="447" loading="lazy">
+          <img src="img/logos/Grupo%20ASP.png" alt="Grupo ASP" width="600" height="225" loading="lazy">
+          <img class="is-sq" src="img/logos/Guanaco%20Producciones.png" alt="Guanaco Producciones" width="114" height="114" loading="lazy">
+          <img src="img/logos/International%20House.png" alt="International House" width="714" height="197" loading="lazy">
+          <img src="img/logos/San%20Juan%20Cimentaciones.png" alt="San Juan Cimentaciones" width="202" height="94" loading="lazy">
+          <img class="is-sq" src="img/logos/cnh-argentina.png" alt="CNH Argentina" width="153" height="148" loading="lazy">
+        </div>
+      </div>
+      <div class="marquee" style="--marquee-dur:90s">
+        <div class="marquee-track">
+          <img class="is-sq" src="img/logos/cinema-7-films.png" alt="Cinema 7 Films" width="225" height="225" loading="lazy">
+          <img src="img/logos/control-asset-management.png" alt="Control Asset Management" width="468" height="108" loading="lazy">
+          <img src="img/logos/cinecolor.png" alt="Cinecolor" width="276" height="70" loading="lazy">
+          <img src="img/logos/farmatodo.png" alt="Farmatodo" width="509" height="99" loading="lazy">
+          <img class="is-sq" src="img/logos/garcia-menendez.png" alt="García Menéndez Abogados" width="225" height="225" loading="lazy">
+          <img class="is-sq" src="img/logos/hexaware.png" alt="Hexaware Technologies" width="184" height="148" loading="lazy">
+          <img class="is-sq" src="img/logos/sm-cyclo.png" alt="SM Cyclo" width="259" height="194" loading="lazy">
+          <img src="img/logos/Corteva%20Agroscience.jpeg" alt="Corteva Agroscience" width="400" height="80" loading="lazy">
+          <img src="img/logos/tlv-engineering.png" alt="TLV Engineering" width="310" height="163" loading="lazy">
+          <img src="img/logos/tp-link.png" alt="TP-Link" width="300" height="168" loading="lazy">
+          <img class="is-sq" src="img/logos/diprem.jfif" alt="DIPREM" width="200" height="200" loading="lazy">
+          <img class="is-sq" src="img/logos/europartners.jfif" alt="Europartners" width="227" height="222" loading="lazy">
+          <img class="is-sq" src="img/logos/herrenknecht-argentina.jfif" alt="Herrenknecht Argentina" width="272" height="185" loading="lazy">
+          <img class="is-sq" src="img/logos/litica-resources.jfif" alt="Lítica Resources" width="200" height="200" loading="lazy">
+          <img src="img/logos/Agencia%20Efe.webp" alt="Agencia EFE" width="154" height="50" loading="lazy">
+          <img src="img/logos/dLocal.webp" alt="dLocal" width="545" height="130" loading="lazy">
+          <img src="img/logos/BGH.svg" alt="BGH" width="97" height="38" loading="lazy">
+          <img src="img/logos/Goethe.svg" alt="Goethe Schule" width="476" height="217" loading="lazy">
+          <img src="img/logos/Iveco.svg" alt="Iveco" width="168" height="36" loading="lazy">
+          <img src="img/logos/Rogii.svg" alt="Rogii" width="124" height="32" loading="lazy">
+          <img src="img/logos/Rosen.svg" alt="Rosen" width="103" height="24" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Servicios para empresas -->
+  <section class="section section--alt" aria-labelledby="servicios-title">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div class="stack">
+          <p class="eyebrow">Para empresas</p>
+          <h2 class="h2" id="servicios-title" data-split>Todo el ciclo migratorio de tu equipo, <em>en un solo lugar</em></h2>
+        </div>
+        <a class="link-arrow" href="empresas.html">Ver todas las soluciones <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <ul class="service-list" data-stagger>
+        <li class="service-item">
+          <a href="empresas.html#outsourcing">
+            <span class="num">01</span>
+            <div class="svc-head"><h3>Outsourcing migratorio</h3><span class="en-name" lang="en">Corporate Immigration Partner</span></div>
+            <p>Para empresas que incorporan o trasladan talento internacional: estrategia, gestión de cada caso, documentación y renovaciones.</p>
+            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </li>
+        <li class="service-item">
+          <a href="empresas.html#relocacion">
+            <span class="num">02</span>
+            <div class="svc-head"><h3>Relocación de ejecutivos y familias</h3><span class="en-name" lang="en">Executive &amp; Family Landing</span></div>
+            <p>Llegada e instalación completas: mudanza internacional, vivienda, colegio y orientación local desde el primer día.</p>
+            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </li>
+        <li class="service-item">
+          <a href="empresas.html#desembarque">
+            <span class="num">03</span>
+            <div class="svc-head"><h3>Desembarque comercial</h3><span class="en-name" lang="en">Argentina Business Landing</span></div>
+            <p>Para compañías que empiezan a operar en el país: diagnóstico, <span lang="en">roadmap</span> de entrada a 90 días y red de partners locales.</p>
+            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </li>
+        <li class="service-item">
+          <a href="empresas.html#cumplimiento">
+            <span class="num">04</span>
+            <div class="svc-head"><h3>Garantía de cumplimiento</h3><span class="en-name" lang="en">Immigration Compliance &amp; Continuity</span></div>
+            <p>Control de vencimientos con alertas, renovaciones preventivas, auditoría migratoria y gestión de contingencias.</p>
+            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </li>
+        <li class="service-item">
+          <a href="empresas.html#rrhh">
+            <span class="num">05</span>
+            <div class="svc-head"><h3>Soporte de Recursos Humanos</h3><span class="en-name" lang="en">People &amp; HR Mobility Support</span></div>
+            <p>El factor humano: adaptación del talento y su familia, diseño de políticas de movilidad y seguimiento de la experiencia.</p>
+            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Cómo trabajamos -->
+  <section class="section section--dark" aria-labelledby="proceso-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2 class="h2" id="proceso-title" data-split>Cada caso, con estrategia y <em>seguimiento</em></h2>
+        <p class="lead" data-reveal>Analizamos cada situación de forma personalizada y la acompañamos hasta el final, con orden y trazabilidad.</p>
+      </div>
+      <ol class="steps" style="--steps:4">
+        <li class="step">
+          <h3>Contanos tu caso</h3>
+          <p>Por el formulario, por WhatsApp o agendando una consulta.</p>
+        </li>
+        <li class="step">
+          <h3>Evaluación y estrategia</h3>
+          <p>Analizamos el perfil y definimos la mejor vía migratoria para vos o tu organización.</p>
+        </li>
+        <li class="step">
+          <h3>Gestión integral</h3>
+          <p>Coordinamos la documentación y hacemos el seguimiento de cada trámite.</p>
+        </li>
+        <li class="step">
+          <h3>Continuidad</h3>
+          <p>Renovaciones, alertas de vencimiento y soporte para que nada se frene.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. Por qué GABA -->
+  <section class="section" aria-labelledby="porque-title">
+    <div class="container">
+      <div class="split">
+        <div class="media media--tall" data-reveal="mask">
+          <div class="media-par" data-parallax="0.06">
+            <img src="img/barolo-nosotros.webp" alt="Fachada del Palacio Barolo sobre Avenida de Mayo, donde están las oficinas de GABA" width="1024" height="1024" loading="lazy">
+          </div>
+        </div>
+        <div class="why">
+          <p class="eyebrow">Por qué GABA</p>
+          <h2 class="h2" id="porque-title" data-split>Más de 25 años desde el <em>Palacio Barolo</em></h2>
+          <div class="prose" data-reveal>
+            <p>Desde 1999 acompañamos a empresas, ejecutivos y familias en su llegada, instalación y estadía en el país. Empezamos en <span lang="en">relocation</span> y hoy integramos inmigración, movilidad y <span lang="en">landing</span> en una sola propuesta.</p>
+            <p>Trabajamos como un partner estratégico: con planificación, seguimiento continuo y foco en que cada proceso sea previsible, cumpla la normativa y sea eficiente.</p>
+          </div>
+          <ul class="values" data-stagger aria-label="Nuestros valores">
+            <li><span class="v-num">01</span>Calidad ISO 9001</li>
+            <li><span class="v-num">02</span>Compromiso</li>
+            <li><span class="v-num">03</span>Profesionalismo</li>
+            <li><span class="v-num">04</span>Cercanía</li>
+            <li><span class="v-num">05</span>Ética e integridad</li>
+          </ul>
+          <a class="link-arrow" href="nosotros.html" data-reveal>Conocé nuestra historia <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Preguntas frecuentes -->
+  <section class="section section--alt" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="split">
+        <div class="sticky">
+          <div class="section-head">
+            <p class="eyebrow">Preguntas frecuentes</p>
+            <h2 class="h2" id="faq-title" data-split>Resolvemos tus <em>dudas</em></h2>
+            <p class="lead" data-reveal>¿No encontrás tu respuesta? <a class="link-arrow" href="contacto.html">Escribinos</a></p>
+          </div>
+        </div>
+        <div class="faq" data-reveal>
+          <details>
+            <summary><span>¿Qué servicios ofrece GABA?</span></summary>
+            <div class="faq-body"><p>Soluciones integrales de inmigración, movilidad y llegada a Argentina: gestión migratoria, relocación, instalación de personas y familias, y soporte continuo para asegurar el cumplimiento y la continuidad migratoria.</p></div>
+          </details>
+          <details>
+            <summary><span>¿Trabajan solo con empresas o también con personas?</span></summary>
+            <div class="faq-body"><p>Con ambos. Acompañamos a empresas que gestionan talento internacional y también a personas, familias, estudiantes y profesionales remotos que quieren instalarse o regularizar su situación en Argentina.</p></div>
+          </details>
+          <details>
+            <summary><span>¿En qué consiste el outsourcing migratorio (<span lang="en">Corporate Immigration</span>)?</span></summary>
+            <div class="faq-body"><p>Es la externalización de la gestión migratoria de tu empresa. Incluye la evaluación de cada caso, la estrategia migratoria, la coordinación documental, el seguimiento de trámites, las renovaciones y las alertas de vencimiento.</p></div>
+          </details>
+          <details>
+            <summary><span>¿Qué incluye el acompañamiento para ejecutivos y familias?</span></summary>
+            <div class="faq-body"><p>El servicio <span lang="en">Executive &amp; Family Landing</span> cubre todas las etapas de la llegada: planificación previa, mudanza internacional, búsqueda de vivienda, orientación inicial, soporte familiar y asistencia ante contingencias.</p></div>
+          </details>
+          <details>
+            <summary><span>¿Cómo inicio un proceso o recibo asesoramiento?</span></summary>
+            <div class="faq-body"><p>Podés escribirnos por el <a href="contacto.html">formulario de contacto</a>, por <a href="https://wa.me/5491137002394" target="_blank" rel="noopener">WhatsApp</a> o agendar una consulta. Analizamos cada caso de forma personalizada para definir la mejor estrategia.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CTA final -->
+  <section class="section section--navy cta-band" aria-labelledby="cta-title">
+    <div class="container">
+      <p class="eyebrow">Conversemos</p>
+      <h2 class="display" id="cta-title" data-split>Hablemos de tu <em>próximo paso</em></h2>
+      <p class="lead cta-lead" data-reveal>Contanos sobre tu empresa, tu familia o tu proceso de instalación. Te proponemos la mejor estrategia para tu caso.</p>
+      <div class="btn-row" data-reveal style="--delay:.1s">
+        <a class="btn btn--gold btn--lg" href="contacto.html">Agendar consulta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="https://wa.me/5491137002394?text=Hola%20GABA!%20Vengo%20de%20la%20p%C3%A1gina%20web.%20Quisiera%20recibir%20asesoramiento." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+      <p class="small cta-meta" data-reveal="fade">Lunes a viernes, 8 a 17 h · Av. de Mayo 1370, piso 7 · Palacio Barolo, CABA</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="img/gaba-logo-white.png" alt="GABA Servicios Migratorios" width="812" height="224" loading="lazy">
+        <p>Inmigración, movilidad y landing en Argentina y LATAM. Desde 1999.</p>
+      </div>
+      <div>
+        <h2>Soluciones</h2>
+        <ul>
+          <li><a href="empresas.html">Para empresas</a></li>
+          <li><a href="personas.html">Para personas y familias</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="https://wa.me/5491137002394" target="_blank" rel="noopener">+54 9 11 3700-2394</a></li>
+          <li>Lun a Vie, 8:00 a 17:00 h</li>
+          <li>Av. de Mayo 1370, piso 7, of. 185<br>Palacio Barolo, CABA</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Seguinos</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/gaba-servicios-migratorios/about/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/gaba.servicios.migratorios/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/people/GABA-Servicios-Migratorios/61552713173187/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> GABA Servicios Migratorios</span>
+      <span class="iso"><b>ISO 9001</b> Sistema de Gestión de la Calidad</span>
+      <span><a href="terminos.html">Términos y condiciones</a> · <a href="calidad.html">Política de calidad</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5491137002394?text=Hola%20GABA!%20Vengo%20de%20la%20p%C3%A1gina%20web.%20Quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.73C28.79 8.7 23.07 3 16.04 3Zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.4a10.53 10.53 0 0 1-1.62-5.6c0-5.84 4.75-10.58 10.6-10.58a10.58 10.58 0 0 1 10.6 10.6c0 5.84-4.75 10.59-10.55 10.59Zm5.8-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.94-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<div class="demo-bar" role="note">
+  <span class="demo-text">Propuesta de rediseño · ChichaLabs</span>
+  <a href="../">Ver propuesta</a>
+  <button type="button" aria-label="Ocultar este aviso">✕</button>
+</div>
+</body>
+</html>

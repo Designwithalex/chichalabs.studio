@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nosotros — GABA Servicios Migratorios</title>
+  <meta name="description" content="Desde 1999 acompañamos a empresas, ejecutivos y familias en su llegada e instalación en Argentina. Calidad ISO 9001, oficinas en el Palacio Barolo.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#061426">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/gaba.css?v=2">
+  <script src="js/gaba.js?v=2" defer></script>
+  <style>
+    /* Hero claro: titular editorial + índice de la página */
+    .ab-hero h1 { max-width: 19ch; }
+    .ab-hero-foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); align-items: end; margin-top: clamp(2.5rem, 2rem + 3vw, 5rem); }
+    .hero--light .hero-meta { border-top-color: var(--line); color: var(--text-2); gap: var(--s-3) var(--s-6); }
+    .hero--light .hero-meta strong { color: var(--text); }
+    .hero-meta .text-gold { font-family: var(--font-serif); font-style: italic; font-size: 1.125rem; margin-right: var(--s-1); }
+    .page-index { display: grid; gap: var(--s-2); justify-items: start; }
+    .page-index p { font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); font-weight: 500; }
+    .page-index ul { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+    .page-index a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: 999px; font-size: var(--fs-sm); text-decoration: none; color: var(--text-2); transition: background-color .3s, color .3s, border-color .3s; }
+    .page-index a:hover { background: var(--navy-800); border-color: var(--navy-800); color: var(--ivory-50); }
+
+    /* Medios con parallax interno: .px se desplaza; la máscara la resuelve el ::after global de gaba.css */
+    .media .px { position: absolute; inset: -15% 0; will-change: transform; }
+    .media .px img { width: 100%; height: 100%; object-fit: cover; }
+    .media-caption { margin-top: var(--s-4); font-size: var(--fs-xs); color: var(--text-3); display: flex; justify-content: space-between; gap: var(--s-4); }
+
+    /* Historia: evolución de la propuesta */
+    .evolution { list-style: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-strong); margin-top: var(--s-7); }
+    .evolution li { padding: var(--s-5) var(--s-5) 0 0; }
+    .evolution li + li { padding-left: var(--s-5); border-left: 1px solid var(--line); }
+    .evolution .tag { display: block; font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; color: var(--gold-600); margin-bottom: var(--s-2); }
+    .evolution strong { display: block; font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.25; }
+    .evolution li > span:not(.tag) { display: block; margin-top: var(--s-2); color: var(--text-2); font-size: var(--fs-sm); }
+
+    /* Cita */
+    .ab-quote { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s-6); align-items: start; }
+    .ab-quote .quote { max-width: 22ch; margin: 0; }
+    .ab-quote figcaption { grid-column: 2; font-size: var(--fs-sm); color: var(--text-3); }
+    @media (max-width: 960px) { .ab-quote figcaption { grid-column: auto; } }
+
+    /* Valores */
+    .values { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-4); list-style: none; }
+    .values > li { grid-column: span 2; display: flex; }
+    .values > li:nth-child(-n+2) { grid-column: span 3; }
+    .values .card { width: 100%; display: flex; flex-direction: column; }
+    .values .card-num { margin-bottom: auto; padding-bottom: var(--s-8); }
+    .values .card p { margin-top: var(--s-3); color: var(--text-2); }
+    .values .card--feature { background: var(--navy-800); color: var(--ivory-50); border-color: var(--navy-800); }
+    .values .card--feature .card-num { color: var(--gold-500); }
+    .values .card--feature p { color: rgba(245, 242, 236, .82); }
+    body main .values .card--feature :focus-visible { outline-color: var(--gold-500); }
+    .values .card--feature .link-arrow { margin-top: var(--s-5); color: var(--gold-500); align-self: flex-start; min-height: 44px; }
+
+    /* Clientes */
+    .clients { margin-top: clamp(3rem, 2rem + 4vw, 6rem); }
+
+    /* Dónde estamos */
+    .place .media { aspect-ratio: 21 / 9; }
+    .place-info { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 5vw, 7rem); margin-top: clamp(2.5rem, 2rem + 3vw, 5rem); }
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); margin: 0; }
+    .facts div { padding: var(--s-5) var(--s-4) 0 0; }
+    .facts div + div { padding-left: var(--s-4); border-left: 1px solid var(--line); }
+    .facts dt { font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-500); font-weight: 500; margin-bottom: var(--s-3); }
+    .facts dd { margin: 0; color: var(--ivory-50); }
+    .facts a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; text-decoration-color: rgba(198, 162, 109, .5); text-underline-offset: 3px; }
+    .facts a:hover { color: var(--gold-500); }
+    .place .btn-row { margin-top: var(--s-6); }
+
+    /* CTA */
+    .ab-cta .lead { margin-top: var(--s-5); }
+    .ab-cta-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+    .ab-cta-links a { min-height: 44px; }
+
+    @media (max-width: 960px) {
+      .ab-hero-foot, .place-info, .ab-quote { grid-template-columns: 1fr; }
+      .values > li, .values > li:nth-child(-n+2) { grid-column: span 3; }
+      .values > li:last-child { grid-column: 1 / -1; }
+      .place .media { aspect-ratio: 16 / 10; }
+    }
+    @media (max-width: 640px) {
+      .values { grid-template-columns: 1fr; }
+      .values > li, .values > li:nth-child(-n+2), .values > li:last-child { grid-column: auto; }
+      .values .card-num { padding-bottom: var(--s-5); }
+      .facts { grid-template-columns: 1fr; }
+      .facts div, .facts div + div { padding: var(--s-4) 0; border-left: 0; border-bottom: 1px solid var(--line); }
+      .evolution { grid-template-columns: 1fr; }
+      .evolution li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: var(--s-5); }
+      .place .media { aspect-ratio: 4 / 5; }
+    }
+  </style>
+</head>
+<body class="header-light">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="GABA Servicios Migratorios, ir al inicio">
+      <img class="logo-light" src="img/gaba-logo-white.png" alt="" width="812" height="224">
+      <img class="logo-dark" src="img/gaba-logo-blue.png" alt="" width="812" height="224">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="empresas.html">Empresas</a>
+      <a href="personas.html">Personas</a>
+      <a href="nosotros.html" aria-current="page">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" aria-label="Idioma">
+        <a href="#" aria-current="true" lang="es">ES</a>
+        <span class="lang-soon" lang="en" title="La versión en inglés está incluida en el proyecto">EN</span>
+      </div>
+      <a class="btn" href="contacto.html">Agendar consulta</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+  <nav aria-label="Principal móvil">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="empresas.html">Empresas</a></li>
+      <li><a href="personas.html">Personas</a></li>
+      <li><a href="nosotros.html" aria-current="page">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+  <div class="mobile-foot">
+    <a class="btn btn--gold btn--lg" href="contacto.html">Agendar consulta</a>
+    <p>+54 9 11 3700-2394 · Lun a Vie, 8 a 17 h</p>
+    <p class="lang"><a href="#" aria-current="true" lang="es">ES</a><span class="lang-soon" lang="en" title="La versión en inglés está incluida en el proyecto">EN</span></p>
+  </div>
+</div>
+
+<main id="contenido">
+
+  <!-- 1. Hero editorial -->
+  <section class="hero hero--light ab-hero" aria-labelledby="titulo">
+    <div class="container">
+      <p class="eyebrow" data-reveal="fade">Nosotros · Desde 1999</p>
+      <h1 class="h1" id="titulo" data-split style="margin-top: var(--s-6)">Más de 25 años acompañando procesos <em>internacionales</em> en Argentina</h1>
+
+      <div class="ab-hero-foot">
+        <p class="lead" data-reveal style="--delay:.25s">Acompañamos a empresas, ejecutivos y familias a gestionar su llegada, instalación y estadía en el país, con un enfoque estratégico, claro y orientado a resultados.</p>
+        <nav class="page-index" aria-label="En esta página" data-reveal style="--delay:.35s">
+          <p>En esta página</p>
+          <ul>
+            <li><a href="#historia">Historia</a></li>
+            <li><a href="#valores">Valores</a></li>
+            <li><a href="#cifras">Cifras</a></li>
+            <li><a href="#donde-estamos">Dónde estamos</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="hero-meta" data-reveal="fade" style="--delay:.45s">
+        <span><span class="text-gold">1999</span> <strong>Año de fundación</strong></span>
+        <span><span class="text-gold">ISO 9001</span> <strong>Gestión de la calidad</strong></span>
+        <span><span class="text-gold">CABA</span> <strong>Palacio Barolo, Av. de Mayo 1370</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Historia -->
+  <section class="section section--alt" id="historia" aria-labelledby="historia-titulo">
+    <div class="container split">
+      <figure style="margin:0">
+        <div class="media media--tall" data-reveal="mask">
+          <div class="px" data-parallax="0.06">
+            <img src="img/barolo-nosotros.webp" alt="Fachada y cúpula del Palacio Barolo sobre la Avenida de Mayo, en Buenos Aires, bajo un cielo despejado" width="1024" height="1024" loading="lazy">
+          </div>
+        </div>
+        <figcaption class="media-caption"><span>Palacio Barolo, Buenos Aires</span><span>Nuestra casa</span></figcaption>
+      </figure>
+
+      <div class="stack sticky">
+        <p class="eyebrow">Nuestra historia</p>
+        <h2 class="h2" id="historia-titulo" data-split>Trayectoria, resultados y <em>profesionalismo</em> en cada proceso</h2>
+        <div class="prose" data-reveal>
+          <p>Desde 1999, nuestra visión es acompañar a empresas, ejecutivos y familias con soluciones integrales que simplifiquen y den claridad a los procesos de movilidad internacional.</p>
+          <p>Nuestra experiencia se refleja en resultados concretos y en una operación basada en la claridad, la planificación y el seguimiento continuo. Trabajamos como un partner estratégico: cada proceso se desarrolla con previsibilidad, cumplimiento y eficiencia.</p>
+        </div>
+        <ol class="evolution" data-stagger aria-label="Cómo evolucionó nuestra propuesta">
+          <li>
+            <span class="tag">Nuestros inicios</span>
+            <strong lang="en">Relocation</strong>
+            <span>Un enfoque centrado en la reubicación de personas.</span>
+          </li>
+          <li>
+            <span class="tag">Hoy</span>
+            <strong><span lang="en">Immigration, mobility</span> y <span lang="en">landing</span></strong>
+            <span>Gestión migratoria, movilidad internacional e instalación en el país, en una sola propuesta integral.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Cita -->
+  <section class="section section--navy section--tight" aria-label="Nuestra forma de trabajar">
+    <div class="container">
+      <figure class="ab-quote" style="margin:0">
+        <p class="eyebrow" aria-hidden="true">Cómo trabajamos</p>
+        <div>
+          <blockquote class="quote" data-split style="margin:0">Trabajamos con estructura, planificación y una mirada <em style="color: var(--gold-500)">integral.</em></blockquote>
+        </div>
+        <figcaption data-reveal="fade" style="--delay:.3s">GABA Servicios Migratorios</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Valores -->
+  <section class="section" id="valores" aria-labelledby="valores-titulo">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Nuestros valores</p>
+        <h2 class="h2" id="valores-titulo" data-split>Lo que sostiene <em>cada proceso</em></h2>
+        <p class="lead" data-reveal>Cinco principios que guían cómo acompañamos a empresas, ejecutivos y familias.</p>
+      </div>
+
+      <ul class="values" data-stagger>
+        <li>
+          <article class="card card--feature">
+            <span class="card-num" aria-hidden="true">01</span>
+            <h3 class="h3">Calidad ISO 9001</h3>
+            <p>Operamos con un Sistema de Gestión de la Calidad certificado bajo la norma ISO 9001.</p>
+            <a class="link-arrow" href="calidad.html">Ver política de calidad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <span class="card-num" aria-hidden="true">02</span>
+            <h3 class="h3">Compromiso</h3>
+            <p>Seguimiento continuo de cada proceso, de principio a fin.</p>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <span class="card-num" aria-hidden="true">03</span>
+            <h3 class="h3">Profesionalismo</h3>
+            <p>Estructura y planificación para que cada etapa sea previsible.</p>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <span class="card-num" aria-hidden="true">04</span>
+            <h3 class="h3">Cercanía</h3>
+            <p>Acompañamiento personalizado para empresas, ejecutivos y familias.</p>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <span class="card-num" aria-hidden="true">05</span>
+            <h3 class="h3">Ética e integridad</h3>
+            <p>Cumplimiento normativo y claridad en cada paso.</p>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Cifras -->
+  <section class="section section--alt" id="cifras" aria-labelledby="cifras-titulo">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div class="stack" style="max-width: 40rem">
+          <p class="eyebrow">En números</p>
+          <h2 class="h2" id="cifras-titulo" data-split>Experiencia que se <em>mide</em></h2>
+        </div>
+        <p class="lead" data-reveal style="max-width: 30rem">Más de 25 años de trabajo, miles de procesos gestionados y empresas que vuelven a confiar en nosotros.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat" data-reveal>
+          <p class="stat-value" data-count="25"><span data-count-value>25</span><sup>+</sup></p>
+          <p class="stat-label">Años de experiencia</p>
+        </div>
+        <div class="stat" data-reveal style="--delay:.1s">
+          <p class="stat-value" data-count="80"><span data-count-value>80</span><sup>+</sup></p>
+          <p class="stat-label">Empresas acompañadas</p>
+        </div>
+        <div class="stat" data-reveal style="--delay:.2s">
+          <p class="stat-value" data-count="8500"><span data-count-value>8.500</span><sup>+</sup></p>
+          <p class="stat-label">Permisos gestionados</p>
+        </div>
+        <div class="stat" data-reveal style="--delay:.3s">
+          <p class="stat-value" data-count="18200"><span data-count-value>18.200</span><sup>+</sup></p>
+          <p class="stat-label">Gestiones realizadas</p>
+        </div>
+      </div>
+
+      <div class="clients">
+        <h3 class="clients-title">Empresas que confían en nosotros</h3>
+        <div class="marquee" data-reveal="fade">
+          <div class="marquee-track" style="--marquee-dur: 70s">
+            <img src="img/logos/dentons.png" alt="Dentons" width="300" height="109" loading="lazy">
+            <img class="is-sq" src="img/logos/mckinsey.png" alt="McKinsey" width="300" height="189" loading="lazy">
+            <img class="is-sq" src="img/logos/nissan.png" alt="Nissan" width="300" height="257" loading="lazy">
+            <img src="img/logos/lufthansa.png" alt="Lufthansa" width="300" height="53" loading="lazy">
+            <img src="img/logos/cognizant.png" alt="Cognizant" width="300" height="158" loading="lazy">
+            <img src="img/logos/kimberly-clark.png" alt="Kimberly-Clark" width="300" height="38" loading="lazy">
+            <img src="img/logos/infosys.png" alt="Infosys" width="300" height="120" loading="lazy">
+            <img src="img/logos/schaeffler.png" alt="Schaeffler" width="300" height="145" loading="lazy">
+            <img src="img/logos/gestamp.png" alt="Gestamp" width="300" height="54" loading="lazy">
+            <img src="img/logos/fresenius-kabi.png" alt="Fresenius Kabi" width="300" height="90" loading="lazy">
+            <img src="img/logos/spirax-sarco.png" alt="Spirax Sarco" width="300" height="65" loading="lazy">
+            <img src="img/logos/herrenknecht.png" alt="Herrenknecht" width="300" height="77" loading="lazy">
+            <img src="img/logos/netcracker.png" alt="Netcracker" width="300" height="50" loading="lazy">
+            <img src="img/logos/pluspetrol.png" alt="Pluspetrol" width="300" height="106" loading="lazy">
+            <img class="is-sq" src="img/logos/cnh-argentina.png" alt="CNH Argentina" width="153" height="148" loading="lazy">
+            <img class="is-sq" src="img/logos/hexaware.png" alt="Hexaware Technologies" width="184" height="148" loading="lazy">
+            <img src="img/logos/tp-link.png" alt="TP-Link" width="300" height="168" loading="lazy">
+            <img src="img/logos/Agencia%20Efe.webp" alt="Agencia EFE" width="154" height="50" loading="lazy">
+            <img src="img/logos/dLocal.webp" alt="dLocal" width="545" height="130" loading="lazy">
+            <img src="img/logos/BGH.svg" alt="BGH" width="97" height="38" loading="lazy">
+            <img src="img/logos/Iveco.svg" alt="Iveco" width="168" height="36" loading="lazy">
+            <img src="img/logos/Goethe.svg" alt="Goethe Schule" width="476" height="217" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Dónde estamos -->
+  <section class="section section--dark place" id="donde-estamos" aria-labelledby="donde-titulo">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Dónde estamos</p>
+        <h2 class="h2" id="donde-titulo" data-split>El Palacio Barolo: la arquitectura de nuestra <em>identidad</em></h2>
+      </div>
+
+      <div class="media" data-reveal="mask">
+        <div class="px" data-parallax="0.05">
+          <img src="img/barolo.webp" alt="Vista desde abajo de la torre del Palacio Barolo, con sus balcones curvos y su cúpula" width="1920" height="1080" loading="lazy">
+        </div>
+      </div>
+
+      <div class="place-info">
+        <p class="lead" data-reveal>Nuestras oficinas están en uno de los edificios más emblemáticos de Buenos Aires. Así como su arquitectura combina tradición, visión y detalle, en GABA integramos experiencia, profesionalismo y cercanía en cada proceso.</p>
+        <div data-reveal style="--delay:.15s">
+          <dl class="facts">
+            <div>
+              <dt>Dirección</dt>
+              <dd>Av. de Mayo 1370, piso 7, oficina 185, CABA</dd>
+            </div>
+            <div>
+              <dt>Horario</dt>
+              <dd>Lunes a viernes, de 8:00 a 17:00 h</dd>
+            </div>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd><a href="https://wa.me/5491137002394" target="_blank" rel="noopener">+54 9 11 3700-2394</a></dd>
+            </div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn--gold" href="contacto.html">Coordinar una visita <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20de%20Mayo%201370%2C%20CABA" target="_blank" rel="noopener">Ver en el mapa<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CTA final -->
+  <section class="section ab-cta" aria-labelledby="cta-titulo">
+    <div class="container cta-band">
+      <p class="eyebrow">Conversemos</p>
+      <h2 class="display" id="cta-titulo" data-split style="margin-top: var(--s-5)">Estamos listos para <em>acompañarte</em></h2>
+      <p class="lead" data-reveal>Contanos sobre tu empresa, tu familia o tu proceso de instalación y te proponemos la mejor estrategia.</p>
+      <div class="btn-row" data-reveal style="--delay:.15s">
+        <a class="btn btn--lg" href="contacto.html">Agendar consulta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="https://wa.me/5491137002394?text=Hola%20GABA!%20Vengo%20de%20la%20p%C3%A1gina%20Nosotros.%20Quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+      <div class="ab-cta-links" data-reveal="fade" style="--delay:.25s">
+        <a class="link-arrow" href="empresas.html">Soluciones para empresas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="link-arrow" href="personas.html">Soluciones para personas y familias <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="img/gaba-logo-white.png" alt="GABA Servicios Migratorios" width="812" height="224" loading="lazy">
+        <p>Inmigración, movilidad y landing en Argentina y LATAM. Desde 1999.</p>
+      </div>
+      <div>
+        <h2>Soluciones</h2>
+        <ul>
+          <li><a href="empresas.html">Para empresas</a></li>
+          <li><a href="personas.html">Para personas y familias</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="https://wa.me/5491137002394" target="_blank" rel="noopener">+54 9 11 3700-2394</a></li>
+          <li>Lun a Vie, 8:00 a 17:00 h</li>
+          <li>Av. de Mayo 1370, piso 7, of. 185<br>Palacio Barolo, CABA</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Seguinos</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/gaba-servicios-migratorios/about/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/gaba.servicios.migratorios/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/people/GABA-Servicios-Migratorios/61552713173187/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> GABA Servicios Migratorios</span>
+      <span class="iso"><b>ISO 9001</b> Sistema de Gestión de la Calidad</span>
+      <span><a href="terminos.html">Términos y condiciones</a> · <a href="calidad.html">Política de calidad</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5491137002394?text=Hola%20GABA!%20Vengo%20de%20la%20p%C3%A1gina%20web.%20Quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.73C28.79 8.7 23.07 3 16.04 3Zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.4a10.53 10.53 0 0 1-1.62-5.6c0-5.84 4.75-10.58 10.6-10.58a10.58 10.58 0 0 1 10.6 10.6c0 5.84-4.75 10.59-10.55 10.59Zm5.8-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.94-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<div class="demo-bar" role="note">
+  <span class="demo-text">Propuesta de rediseño · ChichaLabs</span>
+  <a href="../">Ver propuesta</a>
+  <button type="button" aria-label="Ocultar este aviso">✕</button>
+</div>
+</body>
+</html>

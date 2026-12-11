@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Personas y familias — GABA Servicios Migratorios</title>
+  <meta name="description" content="Residencia para rentistas y pensionados, estudiantes y nómades digitales, vivienda, salida del país y visas al exterior. Te acompañamos en cada etapa.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#061426">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/gaba.css?v=2">
+  <script src="js/gaba.js?v=2" defer></script>
+  <style>
+    /* ---- Personas: estilos puntuales (solo tokens) ---- */
+    .hero--page .h1 { max-width: 15ch; }
+    .hero--page .lead { margin-top: var(--s-5); }
+    .hero--page .btn-row { margin-top: var(--s-7); }
+
+    /* Selector de situación */
+    .profiles { gap: var(--s-4); }
+    a.card.profile {
+      display: flex; flex-direction: column; min-height: 100%; color: var(--text);
+      position: relative; overflow: hidden; isolation: isolate;
+    }
+    .profile::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navy-800);
+      clip-path: inset(100% 0 0 0); transition: clip-path .7s var(--ease-in-out);
+    }
+    .profile .card-num { margin-bottom: var(--s-7); transition: color .5s var(--ease-out); }
+    .profile h3 { font-size: var(--fs-h3); letter-spacing: -.03em; line-height: 1.15; max-width: 16ch; }
+    .profile .profile-service {
+      margin-top: auto; padding-top: var(--s-6); display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+      font-size: var(--fs-sm); color: var(--text-2); transition: color .5s var(--ease-out);
+    }
+    .profile .profile-service svg {
+      flex-shrink: 0; width: 40px; height: 40px; padding: 11px; border-radius: 999px; border: 1px solid var(--line-strong);
+      transition: transform .6s var(--ease-out), border-color .4s, background-color .4s, color .4s;
+    }
+    .profile:hover::before, .profile:focus-visible::before { clip-path: inset(0 0 0 0); }
+    .profile:hover, .profile:focus-visible { color: var(--ivory-50); }
+    .profile:hover .card-num, .profile:focus-visible .card-num { color: var(--gold-500); }
+    .profile:hover .profile-service, .profile:focus-visible .profile-service { color: rgba(245, 242, 236, .82); }
+    .profile:hover .profile-service svg, .profile:focus-visible .profile-service svg { transform: rotate(45deg); background: var(--gold-500); border-color: var(--gold-500); color: var(--navy-950); }
+
+    /* Soluciones: índice fijo + fichas */
+    .sol-index { list-style: none; margin-top: var(--s-7); border-top: 1px solid var(--line); counter-reset: sol; }
+    .sol-index li { counter-increment: sol; border-bottom: 1px solid var(--line); }
+    .sol-index a {
+      display: grid; grid-template-columns: 2.25rem 1fr; align-items: center; min-height: 48px; padding: var(--s-2) 0;
+      text-decoration: none; font-size: var(--fs-sm); color: var(--text-2); transition: color .3s, padding-left .5s var(--ease-out);
+    }
+    .sol-index a::before { content: counter(sol, decimal-leading-zero); font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--gold-600); }
+    .sol-index a:hover, .sol-index a[aria-current="true"] { color: var(--text); padding-left: var(--s-2); }
+    .sol-index a[aria-current="true"] { font-weight: 500; }
+    @media (max-width: 960px) { .sol-index { display: none; } }
+    @media (max-width: 640px) {
+      .profile .card-num { margin-bottom: var(--s-4); }
+      .profile .profile-service { padding-top: var(--s-4); }
+    }
+
+    .service { padding-block: clamp(2.5rem, 2rem + 2.5vw, 4.5rem); border-top: 1px solid var(--line-strong); }
+    .service:first-child { border-top: 0; padding-top: 0; }
+    .service-top { display: flex; align-items: baseline; gap: var(--s-4); margin-bottom: var(--s-4); }
+    .service-top .card-num { margin: 0; }
+    .service .h3 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); letter-spacing: -.035em; line-height: 1.08; }
+    .service .service-sub { margin-top: var(--s-3); color: var(--text-2); font-size: var(--fs-lg); max-width: 40ch; }
+    .service-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); margin-top: var(--s-6); }
+    .service-top .label { color: var(--text-3); margin: 0; }
+    .service .en-name { margin-top: var(--s-2); }
+    .service-for p:not(.label) { color: var(--text-2); }
+    .service-note {
+      margin-top: var(--s-6); padding: var(--s-5) var(--s-5) var(--s-5) var(--s-6); border-left: 1px solid var(--gold-500);
+      background: var(--ivory-50); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4) var(--s-6);
+    }
+    .service-note p { color: var(--text-2); max-width: 46ch; }
+    .service-note p strong { display: block; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 1.2; color: var(--text); margin-bottom: var(--s-1); }
+    .service-note .link-arrow { min-height: 44px; color: var(--navy-800); }
+    @media (max-width: 640px) { .service-body { grid-template-columns: 1fr; } }
+
+    /* Proceso y FAQ */
+    .faq-wrap .faq summary { min-height: 44px; }
+    .faq-body a { color: var(--navy-800); font-weight: 500; }
+
+    /* CTA */
+    .cta-band .lead { margin-top: var(--s-5); }
+    .cta-meta { margin-top: var(--s-6); font-size: var(--fs-sm); color: var(--text-3); }
+    .cta-meta a { color: var(--ivory-50); text-decoration: none; border-bottom: 1px solid var(--line-dark); }
+    .cta-meta a:hover { border-color: var(--gold-500); }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="GABA Servicios Migratorios, ir al inicio">
+      <img class="logo-light" src="img/gaba-logo-white.png" alt="" width="812" height="224">
+      <img class="logo-dark" src="img/gaba-logo-blue.png" alt="" width="812" height="224">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="empresas.html">Empresas</a>
+      <a href="personas.html" aria-current="page">Personas</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" aria-label="Idioma">
+        <a href="#" aria-current="true" lang="es">ES</a>
+        <span class="lang-soon" lang="en" title="La versión en inglés está incluida en el proyecto">EN</span>
+      </div>
+      <a class="btn" href="contacto.html">Agendar consulta</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+  <nav aria-label="Principal móvil">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="empresas.html">Empresas</a></li>
+      <li><a href="personas.html" aria-current="page">Personas</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+  <div class="mobile-foot">
+    <a class="btn btn--gold btn--lg" href="contacto.html">Agendar consulta</a>
+    <p>+54 9 11 3700-2394 · Lun a Vie, 8 a 17 h</p>
+    <p class="lang"><a href="#" aria-current="true" lang="es">ES</a><span class="lang-soon" lang="en" title="La versión en inglés está incluida en el proyecto">EN</span></p>
+  </div>
+</div>
+
+<main id="contenido">
+
+  <!-- 1. Hero -->
+  <section class="hero hero--page" aria-labelledby="hero-title">
+    <div class="hero-media">
+      <img src="img/bg_personas.webp" alt="" width="1024" height="1024" fetchpriority="high">
+    </div>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow" data-reveal="fade">Para personas y familias</p>
+          <h1 class="h1" id="hero-title" data-split style="margin-top: var(--s-5)">Tu llegada, tu instalación y tu <em>continuidad</em> en Argentina</h1>
+          <p class="lead" data-reveal style="--delay:.3s">Integramos la gestión migratoria con tu instalación en el país, para que la transición sea fluida para vos y tu familia.</p>
+          <div class="btn-row" data-reveal style="--delay:.45s">
+            <a class="btn btn--gold btn--lg" href="contacto.html?tipo=personas">Agendar consulta
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#situacion">Encontrá tu solución</a>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#situacion" data-reveal="fade" style="--delay:.8s"><i aria-hidden="true"></i>Descubrí más</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Selector de situación -->
+  <section class="section" id="situacion" aria-labelledby="situacion-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Empezá por acá</p>
+        <h2 class="h2" id="situacion-title" data-split>¿Cuál es tu <em>situación?</em></h2>
+        <p class="lead" data-reveal>Elegí la que más se parece a la tuya y te llevamos directo a la solución: para quién es y qué incluye.</p>
+      </div>
+
+      <ul class="grid grid-3 profiles" role="list" style="list-style:none" data-stagger>
+        <li>
+          <a class="card profile" href="#rentistas-pensionados">
+            <span class="card-num" aria-hidden="true">01</span>
+            <h3>Quiero vivir en Argentina con ingresos del exterior</h3>
+            <span class="profile-service">Residencia para rentistas y pensionados
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="card profile" href="#student-academic">
+            <span class="card-num" aria-hidden="true">02</span>
+            <h3>Vengo a estudiar o a investigar</h3>
+            <span class="profile-service">Estudiantes y académicos
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="card profile" href="#nomad-remote">
+            <span class="card-num" aria-hidden="true">03</span>
+            <h3>Trabajo de forma remota y elijo Argentina como base</h3>
+            <span class="profile-service">Nómades digitales y remotos
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="card profile" href="#housing-settlement">
+            <span class="card-num" aria-hidden="true">04</span>
+            <h3>Necesito dónde vivir y ayuda para instalarme</h3>
+            <span class="profile-service">Vivienda e instalación
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="card profile" href="#repatriation-transition">
+            <span class="card-num" aria-hidden="true">05</span>
+            <h3>Me voy de Argentina y quiero cerrar todo en orden</h3>
+            <span class="profile-service">Salida y transición
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="card profile" href="#outbound-visa">
+            <span class="card-num" aria-hidden="true">06</span>
+            <h3>Necesito una visa para viajar a otro país</h3>
+            <span class="profile-service">Visas al exterior
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Soluciones en detalle -->
+  <section class="section section--alt" id="soluciones" aria-labelledby="soluciones-title">
+    <div class="container split">
+      <div class="sticky">
+        <p class="eyebrow">Nuestras soluciones</p>
+        <h2 class="h2" id="soluciones-title" data-split style="margin-top: var(--s-5)">Seis caminos, un mismo <em>acompañamiento</em></h2>
+        <p class="lead" data-reveal style="margin-top: var(--s-5)">Cada solución combina la gestión migratoria con lo práctico de instalarse, o de irse.</p>
+        <nav aria-label="Soluciones para personas">
+          <ol class="sol-index">
+            <li><a href="#rentistas-pensionados">Rentistas y pensionados</a></li>
+            <li><a href="#student-academic">Estudiantes y académicos</a></li>
+            <li><a href="#nomad-remote">Nómades digitales y remotos</a></li>
+            <li><a href="#housing-settlement">Vivienda e instalación</a></li>
+            <li><a href="#repatriation-transition">Salida y transición</a></li>
+            <li><a href="#outbound-visa">Visas al exterior</a></li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="services">
+
+        <article class="service" id="rentistas-pensionados" aria-labelledby="s1-title">
+          <div class="service-top" data-reveal>
+            <span class="card-num" aria-hidden="true">01</span>
+            <p class="label">Residencias en Argentina</p>
+          </div>
+          <h3 class="h3" id="s1-title" data-reveal>Residencia para <em>rentistas</em> y pensionados</h3>
+          <p class="service-sub" data-reveal>Definimos con vos la mejor estrategia de residencia, acreditando tus ingresos del exterior.</p>
+          <div class="service-body">
+            <div class="service-for" data-reveal>
+              <p class="label">Para quién es</p>
+              <p>Para ciudadanos extranjeros que quieren residir legalmente en Argentina acreditando ingresos del exterior: jubilación, pensión o rentas.</p>
+            </div>
+            <div data-reveal style="--delay:.1s">
+              <p class="label">Qué incluye</p>
+              <ul class="checks">
+                <li>Evaluación migratoria de tu caso y asesoramiento personalizado</li>
+                <li>Preparación, revisión y armado de la documentación</li>
+                <li>Gestión y acompañamiento de principio a fin</li>
+                <li>Soporte y seguimiento permanente, con continuidad</li>
+              </ul>
+            </div>
+          </div>
+          <div class="service-note" data-reveal>
+            <p><strong>Proyecto de vida</strong>Facilitamos tu residencia para que tu retiro o tu inversión en Argentina sea una experiencia placentera y segura.</p>
+            <a class="link-arrow" href="contacto.html?tipo=personas">Consultar por esta residencia
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="service" id="student-academic" aria-labelledby="s2-title">
+          <div class="service-top" data-reveal>
+            <span class="card-num" aria-hidden="true">02</span>
+            <p class="label">Formación y desarrollo</p>
+          </div>
+          <h3 class="h3" id="s2-title" data-reveal><em>Estudiantes</em> y académicos</h3>
+          <p class="en-name" lang="en" data-reveal>Student &amp; Academic Landing</p>
+          <p class="service-sub" data-reveal>Llegada e instalación en Argentina para estudiar o investigar.</p>
+          <div class="service-body">
+            <div class="service-for" data-reveal>
+              <p class="label">Para quién es</p>
+              <p>Para estudiantes, investigadores e instituciones académicas que se instalan en Argentina. Nos ocupamos de tu llegada para que puedas enfocarte en tu desarrollo.</p>
+            </div>
+            <div data-reveal style="--delay:.1s">
+              <p class="label">Qué incluye</p>
+              <ul class="checks">
+                <li>Gestión de residencias estudiantiles y académicas</li>
+                <li>Validación de títulos y documentación respaldatoria</li>
+                <li>Coordinación con universidades e instituciones locales</li>
+                <li>Carpeta consular integral</li>
+              </ul>
+            </div>
+          </div>
+          <div class="service-note" data-reveal>
+            <p><strong>Experiencia académica</strong>Facilitamos tu instalación para que te enfoques plenamente en tu desarrollo educativo y profesional.</p>
+            <a class="link-arrow" href="contacto.html?tipo=estudiantes">Consultar por este servicio
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="service" id="nomad-remote" aria-labelledby="s3-title">
+          <div class="service-top" data-reveal>
+            <span class="card-num" aria-hidden="true">03</span>
+            <p class="label">Trabajo global</p>
+          </div>
+          <h3 class="h3" id="s3-title" data-reveal><em>Nómades digitales</em> y remotos</h3>
+          <p class="en-name" lang="en" data-reveal>Nomad &amp; Remote Landing</p>
+          <p class="service-sub" data-reveal>Tu marco legal para trabajar a distancia desde Argentina, con tranquilidad.</p>
+          <div class="service-body">
+            <div class="service-for" data-reveal>
+              <p class="label">Para quién es</p>
+              <p>Para profesionales remotos y perfiles temporales que eligen Argentina como base de operaciones.</p>
+            </div>
+            <div data-reveal style="--delay:.1s">
+              <p class="label">Qué incluye</p>
+              <ul class="checks">
+                <li>Tramitación de la visa para nómades digitales</li>
+                <li>Residencia temporaria</li>
+                <li>Asesoramiento sobre residencia fiscal y cumplimiento normativo</li>
+                <li>Orientación para una instalación operativa rápida</li>
+              </ul>
+            </div>
+          </div>
+          <div class="service-note" data-reveal>
+            <p><strong>Conectividad sin fronteras</strong>Nos ocupamos de tu marco legal migratorio para que trabajes desde Argentina con total tranquilidad.</p>
+            <a class="link-arrow" href="contacto.html?tipo=nomadas">Consultar por este servicio
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="service" id="housing-settlement" aria-labelledby="s4-title">
+          <div class="service-top" data-reveal>
+            <span class="card-num" aria-hidden="true">04</span>
+            <p class="label">Hogar y bienestar</p>
+          </div>
+          <h3 class="h3" id="s4-title" data-reveal><em>Vivienda</em> e instalación</h3>
+          <p class="en-name" lang="en" data-reveal>Housing &amp; Settlement Services</p>
+          <p class="service-sub" data-reveal>Vivienda, instalación y orientación práctica para una llegada sin fricciones.</p>
+          <div class="service-body">
+            <div class="service-for" data-reveal>
+              <p class="label">Para quién es</p>
+              <p>Para quienes llegan, solos o en familia, y quieren resolver dónde vivir y los detalles prácticos desde el primer día.</p>
+            </div>
+            <div data-reveal style="--delay:.1s">
+              <p class="label">Qué incluye</p>
+              <ul class="checks">
+                <li>Búsqueda de vivienda temporal o permanente</li>
+                <li>Negociación y revisión de contratos de alquiler</li>
+                <li>Acompañamiento en la instalación local</li>
+                <li>Orientación práctica y servicios puntuales</li>
+              </ul>
+            </div>
+          </div>
+          <div class="service-note" data-reveal>
+            <p><strong>Una llegada sin fricciones</strong>Nos encargamos de los detalles prácticos para que vos y tu familia disfruten de su nueva etapa desde el primer día.</p>
+            <a class="link-arrow" href="contacto.html?tipo=personas">Consultar por este servicio
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="service" id="repatriation-transition" aria-labelledby="s5-title">
+          <div class="service-top" data-reveal>
+            <span class="card-num" aria-hidden="true">05</span>
+            <p class="label">Cierre de ciclo</p>
+          </div>
+          <h3 class="h3" id="s5-title" data-reveal><em>Salida</em> y transición</h3>
+          <p class="en-name" lang="en" data-reveal>Repatriation &amp; Transition Support</p>
+          <p class="service-sub" data-reveal>Una salida de Argentina ordenada y sin contingencias.</p>
+          <div class="service-body">
+            <div class="service-for" data-reveal>
+              <p class="label">Para quién es</p>
+              <p>Para personas y equipos que terminan su etapa en Argentina: salida, mudanza de retorno, cierre o transición migratoria.</p>
+            </div>
+            <div data-reveal style="--delay:.1s">
+              <p class="label">Qué incluye</p>
+              <ul class="checks">
+                <li>Gestión de bajas y notificaciones migratorias</li>
+                <li>Cierre de contratos</li>
+                <li>Mudanza de salida</li>
+                <li>Asesoramiento integral de salida</li>
+              </ul>
+            </div>
+          </div>
+          <div class="service-note" data-reveal>
+            <p><strong>Transición segura</strong>Cuidamos que el fin de tu etapa en Argentina sea ordenado, para evitar contingencias legales a futuro.</p>
+            <a class="link-arrow" href="contacto.html?tipo=personas">Consultar por este servicio
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="service" id="outbound-visa" aria-labelledby="s6-title">
+          <div class="service-top" data-reveal>
+            <span class="card-num" aria-hidden="true">06</span>
+            <p class="label">Movilidad internacional</p>
+          </div>
+          <h3 class="h3" id="s6-title" data-reveal><em>Visas</em> al exterior</h3>
+          <p class="en-name" lang="en" data-reveal>Outbound Visa Services</p>
+          <p class="service-sub" data-reveal>Tu visa para viajar al exterior, alineada con los requisitos de cada destino.</p>
+          <div class="service-body">
+            <div class="service-for" data-reveal>
+              <p class="label">Para quién es</p>
+              <p>Para quienes necesitan gestionar una visa en otro país y quieren soporte integral en cada etapa del trámite.</p>
+            </div>
+            <div data-reveal style="--delay:.1s">
+              <p class="label">Qué incluye</p>
+              <ul class="checks">
+                <li>Revisión y preparación de la documentación</li>
+                <li>Coordinación de turnos consulares</li>
+                <li>Soporte ante consulados de todo el mundo</li>
+                <li>Seguimiento del trámite en cada etapa</li>
+              </ul>
+            </div>
+          </div>
+          <div class="service-note" data-reveal>
+            <p><strong>Soporte global</strong>Te acompañamos en las gestiones ante consulados de todo el mundo, para que tu proceso de visa sea claro y eficiente.</p>
+            <a class="link-arrow" href="contacto.html?tipo=personas">Consultar por este servicio
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Cómo trabajamos -->
+  <section class="section section--dark" aria-labelledby="proceso-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Cómo te acompañamos</p>
+        <h2 class="h2" id="proceso-title" data-split>De la primera consulta a la <em>continuidad</em></h2>
+        <p class="lead" data-reveal>Sea cual sea tu situación, el trabajo sigue el mismo orden.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3>Evaluamos tu caso</h3>
+          <p>Analizamos tu situación y definimos la estrategia migratoria con asesoramiento personalizado.</p>
+        </li>
+        <li class="step">
+          <h3>Preparamos la documentación</h3>
+          <p>Revisión, armado y preparación de todo lo que tu trámite necesita.</p>
+        </li>
+        <li class="step">
+          <h3>Gestionamos y te acompañamos</h3>
+          <p>Llevamos adelante la gestión y estamos con vos durante todo el proceso.</p>
+        </li>
+        <li class="step">
+          <h3>Seguimos a tu lado</h3>
+          <p>Soporte y seguimiento permanente, también una vez que estás instalado.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Preguntas frecuentes -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container split">
+      <div class="sticky">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2 class="h2" id="faq-title" data-split style="margin-top: var(--s-5)">Lo que más nos <em>consultan</em></h2>
+        <p class="lead" data-reveal style="margin-top: var(--s-5)">¿No encontrás tu caso? <a class="link-arrow" href="contacto.html?tipo=personas">Contanos qué necesitás
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      <div class="faq faq-wrap" data-reveal>
+        <details>
+          <summary>¿Puedo radicarme en Argentina con mi jubilación o mis rentas del exterior?</summary>
+          <div class="faq-body"><p>Sí, para eso existe la residencia para rentistas y pensionados: es para extranjeros que acreditan ingresos del exterior por jubilación, pensión o rentas. Empezamos con una evaluación de tu caso para definir la mejor estrategia. <a href="#rentistas-pensionados">Ver la solución</a>.</p></div>
+        </details>
+        <details>
+          <summary>Trabajo de forma remota: ¿cómo me instalo legalmente?</summary>
+          <div class="faq-body"><p>Tramitamos la visa para nómades digitales o la residencia temporaria, y te asesoramos sobre residencia fiscal y cumplimiento normativo. <a href="#nomad-remote">Ver la solución</a>.</p></div>
+        </details>
+        <details>
+          <summary>Vengo a estudiar: ¿me ayudan con mi título y la universidad?</summary>
+          <div class="faq-body"><p>Sí. Gestionamos residencias estudiantiles y académicas, la validación de títulos y documentación respaldatoria, y coordinamos con universidades e instituciones locales. <a href="#student-academic">Ver la solución</a>.</p></div>
+        </details>
+        <details>
+          <summary>¿También me ayudan a encontrar dónde vivir?</summary>
+          <div class="faq-body"><p>Sí. Buscamos vivienda temporal o permanente, negociamos y revisamos los contratos de alquiler y te acompañamos en la instalación local. <a href="#housing-settlement">Ver la solución</a>.</p></div>
+        </details>
+        <details>
+          <summary>Me voy de Argentina. ¿Qué tengo que cerrar?</summary>
+          <div class="faq-body"><p>Te acompañamos con las bajas y notificaciones migratorias, el cierre de contratos y la mudanza de salida, para que tu salida sea ordenada y sin contingencias legales a futuro. <a href="#repatriation-transition">Ver la solución</a>.</p></div>
+        </details>
+        <details>
+          <summary>¿Gestionan visas para viajar a otros países?</summary>
+          <div class="faq-body"><p>Sí. Revisamos y preparamos la documentación, coordinamos los turnos consulares y seguimos el trámite en cada etapa, de acuerdo con los requisitos de cada destino. <a href="#outbound-visa">Ver la solución</a>.</p></div>
+        </details>
+        <details>
+          <summary>¿Cómo empiezo?</summary>
+          <div class="faq-body"><p>Contanos tu caso desde el <a href="contacto.html?tipo=personas">formulario de contacto</a> o escribinos por <a href="https://wa.me/5491137002394" target="_blank" rel="noopener">WhatsApp al +54 9 11 3700-2394</a>. El primer paso es evaluar tu situación.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CTA final -->
+  <section class="section section--navy cta-band" aria-labelledby="cta-title">
+    <div class="container">
+      <p class="eyebrow">Hablemos</p>
+      <h2 class="display" id="cta-title" data-split style="margin-top: var(--s-5)">Empezá tu radicación <em>hoy</em></h2>
+      <p class="lead" data-reveal>Nuestro equipo de especialistas te da el soporte necesario para que tu llegada a Argentina sea una experiencia exitosa y sin complicaciones.</p>
+      <div class="btn-row" data-reveal style="--delay:.15s">
+        <a class="btn btn--gold btn--lg" href="contacto.html?tipo=personas">Agendar consulta
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost btn--lg" href="https://wa.me/5491137002394?text=Hola%20GABA!%20Quisiera%20consultar%20por%20un%20servicio%20para%20personas%20y%20familias." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+      <p class="cta-meta" data-reveal style="--delay:.25s"><a href="https://wa.me/5491137002394" target="_blank" rel="noopener">+54 9 11 3700-2394</a> · Lun a Vie, 8:00 a 17:00 h</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="img/gaba-logo-white.png" alt="GABA Servicios Migratorios" width="812" height="224" loading="lazy">
+        <p>Inmigración, movilidad y landing en Argentina y LATAM. Desde 1999.</p>
+      </div>
+      <div>
+        <h2>Soluciones</h2>
+        <ul>
+          <li><a href="empresas.html">Para empresas</a></li>
+          <li><a href="personas.html">Para personas y familias</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="https://wa.me/5491137002394" target="_blank" rel="noopener">+54 9 11 3700-2394</a></li>
+          <li>Lun a Vie, 8:00 a 17:00 h</li>
+          <li>Av. de Mayo 1370, piso 7, of. 185<br>Palacio Barolo, CABA</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Seguinos</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/gaba-servicios-migratorios/about/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/gaba.servicios.migratorios/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/people/GABA-Servicios-Migratorios/61552713173187/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> GABA Servicios Migratorios</span>
+      <span class="iso"><b>ISO 9001</b> Sistema de Gestión de la Calidad</span>
+      <span><a href="terminos.html">Términos y condiciones</a> · <a href="calidad.html">Política de calidad</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5491137002394?text=Hola%20GABA!%20Vengo%20de%20la%20p%C3%A1gina%20web.%20Quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.73C28.79 8.7 23.07 3 16.04 3Zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.4a10.53 10.53 0 0 1-1.62-5.6c0-5.84 4.75-10.58 10.6-10.58a10.58 10.58 0 0 1 10.6 10.6c0 5.84-4.75 10.59-10.55 10.59Zm5.8-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.94-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<div class="demo-bar" role="note">
+  <span class="demo-text">Propuesta de rediseño · ChichaLabs</span>
+  <a href="../">Ver propuesta</a>
+  <button type="button" aria-label="Ocultar este aviso">✕</button>
+</div>
+
+<script>
+  /* Índice de soluciones: marca la que está en pantalla (estado visible) */
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.sol-index a'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        var a = map[e.target.id]; if (a) a.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  })();
+</script>
+</body>
+</html>
