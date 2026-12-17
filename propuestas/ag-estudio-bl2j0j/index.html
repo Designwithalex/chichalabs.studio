@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Sitio web para AG Estudio — Propuesta ChichaLabs</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Presupuesto orientativo: portfolio de arquitectura con panel de carga propio, en versión 2D o con render 3D que se recorre con el scroll.">
+  <meta name="description" content="Propuesta aceptada: portfolio de arquitectura 2D con panel de carga propio. Estado del proyecto y próximos pasos.">
   <meta name="theme-color" content="#0A0A0B">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sitio web para AG Estudio — Propuesta ChichaLabs">
@@ -22,6 +22,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Caveat:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/tokens.css?v=20260820">
   <link rel="stylesheet" href="/propuestas/propuesta.css?v=20261026d">
+  <style>
+    /* Estado del proyecto (solo esta propuesta) */
+    .estado { display: inline-block; font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; border-radius: var(--radius-pill); padding: 0.2em 0.85em; border: 1px solid; white-space: nowrap; vertical-align: 0.15em; }
+    .estado.hecho { color: var(--st-success); background: var(--st-success-bg); border-color: var(--st-success-line); }
+    .estado.pendiente { color: var(--st-warn); background: var(--st-warn-bg); border-color: var(--st-warn-line); }
+    .estado.proximo { color: var(--st-neutral); background: var(--st-neutral-bg); border-color: var(--st-neutral-line); }
+    .step.hecho .when { color: var(--st-success); }
+    .step.ahora { background: linear-gradient(90deg, var(--st-warn-bg), transparent 70%); padding-left: var(--space-4); padding-right: var(--space-4); border-radius: var(--radius); }
+    .step.ahora .when { color: var(--st-warn); }
+    .step.proximo h4 { color: var(--ink-2); }
+    .card .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); font-family: var(--font-mono); font-size: 0.75rem; }
+    .card .links a { color: var(--green); text-decoration: none; border-bottom: 1px solid var(--green-line); }
+    .card .links a:hover { border-bottom-color: var(--green); }
+    .card blockquote { margin: var(--space-4) 0 0; padding-left: var(--space-4); border-left: 2px solid var(--green-line); color: var(--ink-2); font-size: var(--fs-sm); font-style: italic; }
+    .card blockquote footer { margin-top: var(--space-2); font-style: normal; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-3); }
+    .prow.elegida { background: var(--green-wash); border-radius: var(--radius); padding-left: var(--space-4); padding-right: var(--space-4); }
+    .card .pct small { font-size: 0.45em; color: var(--ink-2); letter-spacing: -0.02em; margin-left: 0.3em; }
+  </style>
 </head>
 <body>
 
@@ -29,6 +47,8 @@
   <div class="wrap">
     <span class="brand">[ CHICHALABS ]<small>STUDIO</small></span>
     <nav class="toc mono" id="toc" aria-label="Secciones">
+      <a href="#avance">Avance</a>
+      <a href="#demo">Demo</a>
       <a href="#opciones">Opciones</a>
       <a href="#alcance">Alcance</a>
       <a href="#opcion-3d">Opción 3D</a>
@@ -46,16 +66,115 @@
   <section class="cover">
     <div class="wrap">
       <p class="cover-num mono">Propuesta N.º 24</p>
-      <span class="chip mono">[ Presupuesto orientativo ]</span>
+      <span class="chip mono">[ Propuesta aceptada ]</span>
       <h1>Sitio web para <span class="accent">AG Estudio</span></h1>
-      <p class="lead">Un portfolio de arquitectura con panel de carga propio, en dos versiones: una creativa en 2D y otra con un render 3D de obra que se recorre con el scroll.</p>
+      <p class="lead">Elegimos el portfolio creativo 2D, con la dirección visual B de la demo como base y un toque creativo de la dirección A dentro de una obra.</p>
       <dl class="meta">
         <div><dt class="mono">Cliente</dt><dd>AG Estudio</dd></div>
-        <div><dt class="mono">Fecha</dt><dd>26 / 10 / 2026</dd></div>
-        <div><dt class="mono">Plazo</dt><dd>Antes de fin de año</dd></div>
-        <div><dt class="mono">Validez</dt><dd>15 días</dd></div>
+        <div><dt class="mono">Opción elegida</dt><dd>Portfolio 2D · USD 1.500</dd></div>
+        <div><dt class="mono">Estado</dt><dd>Falta el adelanto para arrancar</dd></div>
+        <div><dt class="mono">Actualizado</dt><dd>16 / 12 / 2026</dd></div>
       </dl>
       <a class="btn btn-ghost dl" href="AG-Estudio_Propuesta-24_ChichaLabs.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar propuesta</a>
+    </div>
+  </section>
+
+  <!-- Avance del proyecto -->
+  <section class="sec" id="avance">
+    <div class="wrap">
+      <div class="sec-head mono"><span>AG Estudio · Seguimiento</span><span>Avance</span></div>
+      <p class="eyebrow mono">Cómo vamos</p>
+      <h2>Estado del proyecto</h2>
+      <p class="intro">Esta página se va actualizando a medida que avanzamos. El próximo paso es el adelanto del 50%: con eso reservamos la agenda y agendamos la reunión inicial.</p>
+
+      <div class="steps">
+        <div class="step hecho">
+          <p class="when mono">26 / 10<span>Propuesta</span></p>
+          <div>
+            <h4>Propuesta enviada <span class="estado hecho">Hecho</span></h4>
+            <p>Dos caminos sobre la misma base: portfolio creativo 2D (USD 1.500) o con experiencia 3D (USD 2.000).</p>
+          </div>
+        </div>
+        <div class="step hecho">
+          <p class="when mono">15 / 12<span>Demo</span></p>
+          <div>
+            <h4>Demo navegable con dos direcciones visuales <span class="estado hecho">Hecho</span></h4>
+            <p>Armamos dos borradores con las fotos reales de las obras y el brandbook para ver lo visual y lo interactivo antes de diseñar (<a href="#demo">ver abajo</a>).</p>
+          </div>
+        </div>
+        <div class="step hecho">
+          <p class="when mono">16 / 12<span>Elección</span></p>
+          <div>
+            <h4>Opción elegida: portfolio 2D, dirección B <span class="estado hecho">Hecho</span></h4>
+            <p>La dirección B como núcleo de la web, con un recurso creativo de la A dentro de alguna obra en particular.</p>
+          </div>
+        </div>
+        <div class="step ahora">
+          <p class="when mono">Ahora<span>Para arrancar</span></p>
+          <div>
+            <h4>Adelanto del 50%: USD 750 <span class="estado pendiente">Pendiente</span></h4>
+            <p>Con este pago reservamos la agenda y arranca el mes de trabajo. El otro 50% (USD 750) se paga en la entrega.</p>
+          </div>
+        </div>
+        <div class="step proximo">
+          <p class="when mono">Semana 1<span>Arranque</span></p>
+          <div>
+            <h4>Reunión inicial y material <span class="estado proximo">Próximo</span></h4>
+            <p>Cerramos la estructura, qué obra lleva el recurso de la opción A y la lista de fotos y textos que faltan.</p>
+          </div>
+        </div>
+        <div class="step proximo">
+          <p class="when mono">Semanas 1–4<span>Diseño y desarrollo</span></p>
+          <div>
+            <h4>Prototipo, desarrollo, panel de carga y entrega <span class="estado proximo">Próximo</span></h4>
+            <p>El detalle de cada etapa está en <a href="#proceso">Proceso</a>. Los plazos corren desde el adelanto y la entrega del material.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo: las dos direcciones -->
+  <section class="sec" id="demo">
+    <div class="wrap">
+      <div class="sec-head mono"><span>AG Estudio · Seguimiento</span><span>Demo</span></div>
+      <p class="eyebrow mono">Las dos direcciones visuales</p>
+      <h2>Dos maneras de contar la obra</h2>
+      <p class="intro">Antes de diseñar armamos dos borradores navegables con el contenido real del estudio. Las dos entran en el portfolio 2D: lo que cambia es el recorrido y el tono. <a href="https://friendly-blueviolet-goat-07.hostingersite.com/" target="_blank" rel="noopener">Ver la demo completa</a>.</p>
+
+      <div class="grid g2">
+        <article class="card lg">
+          <p class="label mono">Dirección A</p>
+          <h3>La obra como proceso</h3>
+          <p>Una web que se va armando mientras bajás: líneas que se trazan, volúmenes que giran y Yacht 139 creciendo foto a foto, del terreno a la casa terminada. Transmite rigor técnico y oficio.</p>
+          <ul class="checks">
+            <li>Muy creativa e impactante</li>
+            <li>Recorrido largo, con mucho scroll</li>
+          </ul>
+          <p class="links"><a href="https://friendly-blueviolet-goat-07.hostingersite.com/a/" target="_blank" rel="noopener">Home A ↗</a><a href="https://friendly-blueviolet-goat-07.hostingersite.com/a/obras/yacht-139/" target="_blank" rel="noopener">Ficha Yacht 139 ↗</a></p>
+        </article>
+        <article class="card lg hl">
+          <p class="label mono">Dirección B <span class="badge">Elegida</span></p>
+          <h3>La obra como portfolio</h3>
+          <p>Las fotos de las obras en primer plano, mucho aire y movimientos suaves. Se recorre como una revista de arquitectura: obras destacadas, áreas de trabajo, testimonios y contacto siempre a mano.</p>
+          <ul class="checks">
+            <li>Lectura clara y fluida</li>
+            <li>Botón de contacto visible en todo momento</li>
+          </ul>
+          <p class="links"><a href="https://friendly-blueviolet-goat-07.hostingersite.com/b/" target="_blank" rel="noopener">Home B ↗</a><a href="https://friendly-blueviolet-goat-07.hostingersite.com/b/obras/yacht-139/" target="_blank" rel="noopener">Ficha Yacht 139 ↗</a></p>
+        </article>
+      </div>
+
+      <div class="card lg note" style="margin-top: var(--space-4)">
+        <p class="label mono">La decisión</p>
+        <h3>B como núcleo, con un toque creativo de A</h3>
+        <p>La web se diseña sobre la dirección B. Pensando en los clientes del estudio (de 50 años en adelante), el recorrido largo de la A puede resultar incómodo; la B se lee mejor y deja el contacto siempre a mano. De la A tomamos un recurso creativo para usarlo dentro de una obra en particular, por ejemplo la secuencia de la obra creciendo foto a foto en la ficha de Yacht 139. Cuál y dónde lo definimos en la reunión inicial.</p>
+        <blockquote>“No descartaría de última poner algo de la opción A dentro de alguna obra en particular, pero que como núcleo tengamos la web diseñada con la opción B.”<footer>Germán Archimede · 16/12/2026</footer></blockquote>
+      </div>
+
+      <div class="card" style="margin-top: var(--space-4)">
+        <p><strong>Cómo se relaciona con el presupuesto:</strong> las dos direcciones de la demo entran en el <strong>portfolio creativo 2D (USD 1.500)</strong>, que en la sección de opciones figura como “Opción A”. La experiencia con render 3D quedó descartada.</p>
+      </div>
     </div>
   </section>
 
@@ -68,8 +187,8 @@
       <p class="intro">La referencia es el sitio que hicimos para <strong>Pacto Estudio</strong> (<a href="https://pactoestudio.com" target="_blank" rel="noopener">pactoestudio.com</a>): un portfolio de obras con diseño propio, panel para cargar proyectos y carga rápida en el celular. Las dos opciones comparten toda esa base; lo que cambia es la experiencia de la home.</p>
 
       <div class="grid g2">
-        <article class="card lg">
-          <p class="label mono">Opción A</p>
+        <article class="card lg hl">
+          <p class="label mono">Opción A <span class="badge">Elegida</span></p>
           <h3>Portfolio creativo 2D</h3>
           <p class="price">USD 1.500</p>
           <p>Diseño editorial a medida en la línea de Pacto: grilla de obras, tipografía con carácter, transiciones y animaciones suaves al hacer scroll. Rápida, liviana y muy sólida en celular.</p>
@@ -79,7 +198,7 @@
             <li>Todo lo incluido en la base (<a href="#alcance">ver alcance</a>)</li>
           </ul>
         </article>
-        <article class="card lg hl">
+        <article class="card lg">
           <p class="label mono">Opción B</p>
           <h3>Portfolio con experiencia 3D</h3>
           <p class="price">USD 2.000</p>
@@ -240,7 +359,7 @@
     <div class="wrap">
       <div class="sec-head mono"><span>AG Estudio · Presupuesto orientativo</span><span>05 / Proceso</span></div>
       <p class="eyebrow mono">Cómo trabajamos</p>
-      <h2>Un mes de diseño y desarrollo, y cerramos antes de fin de año</h2>
+      <h2>Un mes de diseño y desarrollo desde el adelanto</h2>
       <p class="intro">Desde que arrancamos, en un mes la web está diseñada, desarrollada y online. Después hacemos el traspaso y seguimos con el ajuste fino del código hasta la entrega final.</p>
 
       <div class="steps">
@@ -277,7 +396,7 @@
           </div>
         </div>
         <div class="step">
-          <p class="when mono">Después<span>Antes del 31/12</span></p>
+          <p class="when mono">Después<span>Ajuste fino</span></p>
           <div>
             <h4>Ajustes finales de código</h4>
             <p>Afinamos lo que no se ve pero importa: velocidad de carga, seguridad, copias de respaldo, SEO técnico y configuración del servidor. Los visitantes no notan cambios; la web queda más firme. Al cerrar esta etapa, se hace la entrega final.</p>
@@ -302,11 +421,11 @@
       <div class="sec-head mono"><span>AG Estudio · Presupuesto orientativo</span><span>06 / Inversión</span></div>
       <p class="eyebrow mono">Inversión</p>
       <h2>Valores y condiciones</h2>
-      <p class="intro">Se elige una de las dos opciones. Los valores son por el proyecto completo: diseño, desarrollo, panel de carga, publicación y ajustes finales.</p>
+      <p class="intro">Opción elegida: <strong>portfolio creativo 2D</strong>. Los valores son por el proyecto completo: diseño, desarrollo, panel de carga, publicación y ajustes finales.</p>
 
       <div class="prices">
-        <div class="prow">
-          <div><h4>Opción A · Portfolio creativo 2D</h4><p>Diseño a medida + todas las subpáginas + CMS + Drive</p></div>
+        <div class="prow elegida">
+          <div><h4>Opción A · Portfolio creativo 2D <span class="badge">Elegida</span></h4><p>Diseño a medida + todas las subpáginas + CMS + Drive</p></div>
           <div class="amt"><b>USD 1.500</b><span class="mono">Pago único</span></div>
         </div>
         <div class="prow">
@@ -330,12 +449,12 @@
       <p class="eyebrow mono sub">Forma de pago</p>
       <div class="grid g2">
         <div class="card lg">
-          <p class="pct">50%</p>
-          <h4>Al aprobar la propuesta</h4>
+          <p class="pct">50%<small>USD 750</small></p>
+          <h4>Al aprobar la propuesta <span class="estado pendiente">Pendiente</span></h4>
           <p>Con este pago reservamos la agenda y arrancamos con la reunión inicial.</p>
         </div>
         <div class="card lg">
-          <p class="pct">50%</p>
+          <p class="pct">50%<small>USD 750</small></p>
           <h4>En la entrega (handoff)</h4>
           <p>Cuando la web está online y les traspasamos el panel y los accesos.</p>
         </div>
@@ -354,7 +473,7 @@
         <div>
           <p class="list-title">A tener en cuenta</p>
           <ul class="dashes">
-            <li>Presupuesto orientativo, válido por 15 días</li>
+            <li>Propuesta aceptada el 16/12/2026</li>
             <li>El alcance final se cierra en la reunión inicial</li>
             <li>Los plazos corren desde el primer pago y la entrega del material</li>
           </ul>
@@ -363,12 +482,12 @@
 
       <div class="card lg cta">
         <div>
-          <h3>¿Avanzamos?</h3>
-          <p>Elijan la opción y agendamos la reunión inicial esta semana.</p>
+          <h3>Próximo paso: el adelanto</h3>
+          <p>Con el 50% (USD 750) reservamos la agenda y agendamos la reunión inicial.</p>
           <p class="contact">chichalabs.studio · <a href="https://instagram.com/chichalabs" target="_blank" rel="noopener">@chichalabs</a></p>
         </div>
         <div class="cta-actions">
-          <a class="btn" href="https://wa.me/5491130078640?text=Hola%20Ale%2C%20vi%20la%20propuesta%20N.%C2%BA%2024%20y%20quiero%20avanzar." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.73C28.79 8.7 23.07 3 16.04 3Zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.4a10.53 10.53 0 0 1-1.62-5.6c0-5.84 4.75-10.58 10.6-10.58a10.58 10.58 0 0 1 10.6 10.6c0 5.84-4.75 10.59-10.55 10.59Zm5.8-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.94-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>WhatsApp +54 9 11 3007-8640</a>
+          <a class="btn" href="https://wa.me/5491130078640?text=Hola%20Ale%2C%20te%20escribo%20por%20el%20adelanto%20de%20la%20propuesta%20N.%C2%BA%2024." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.73C28.79 8.7 23.07 3 16.04 3Zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.4a10.53 10.53 0 0 1-1.62-5.6c0-5.84 4.75-10.58 10.6-10.58a10.58 10.58 0 0 1 10.6 10.6c0 5.84-4.75 10.59-10.55 10.59Zm5.8-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.94-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>WhatsApp +54 9 11 3007-8640</a>
           <a class="btn btn-ghost" href="AG-Estudio_Propuesta-24_ChichaLabs.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar propuesta</a>
         </div>
       </div>
@@ -382,10 +501,10 @@
 </footer>
 
 <div class="wa-float" id="wa-float">
-  <p class="wa-note" aria-hidden="true">¿Querés avanzar con la propuesta?<br>Contactame acá
+  <p class="wa-note" aria-hidden="true">¿Dudas con el adelanto?<br>Escribime acá
     <svg class="wa-arrow" viewBox="0 0 120 90"><path d="M8 10c30 4 62 16 78 40 6 9 9 17 10 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M84 66l12 13 9-17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </p>
-  <a class="wa-btn" href="https://wa.me/5491130078640?text=Hola%20Ale%2C%20vi%20la%20propuesta%20N.%C2%BA%2024%20y%20quiero%20avanzar." target="_blank" rel="noopener" aria-label="Contactame por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.73C28.79 8.7 23.07 3 16.04 3Zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.4a10.53 10.53 0 0 1-1.62-5.6c0-5.84 4.75-10.58 10.6-10.58a10.58 10.58 0 0 1 10.6 10.6c0 5.84-4.75 10.59-10.55 10.59Zm5.8-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.94-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg><span>Contactame</span></a>
+  <a class="wa-btn" href="https://wa.me/5491130078640?text=Hola%20Ale%2C%20te%20escribo%20por%20el%20adelanto%20de%20la%20propuesta%20N.%C2%BA%2024." target="_blank" rel="noopener" aria-label="Contactame por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.86-1.8a12.7 12.7 0 0 0 5.98 1.52h.01c7.03 0 12.74-5.7 12.74-12.73C28.79 8.7 23.07 3 16.04 3Zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.07 1.07 1.09-3.97-.25-.4a10.53 10.53 0 0 1-1.62-5.6c0-5.84 4.75-10.58 10.6-10.58a10.58 10.58 0 0 1 10.6 10.6c0 5.84-4.75 10.59-10.55 10.59Zm5.8-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58-.94-.84-1.58-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37Z"/></svg><span>Contactame</span></a>
 </div>
 
 <script>
