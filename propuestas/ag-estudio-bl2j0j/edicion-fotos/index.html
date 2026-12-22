@@ -1,158 +1,1093 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>AG Estudio · reunión inicial · edición de fotos</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0a0a0a;--card:#121413;--line:#232624;--tx:#e8ebe9;--mu:#9aa29d;--ac:#2ee28a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.6 Inter,system-ui,sans-serif}
-.w{max-width:1100px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line)}header .w{display:flex;justify-content:space-between;align-items:center;height:64px}
-.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
-a{color:var(--ac)}h1,h2,h3{font-family:'Inter Tight',sans-serif;letter-spacing:-.02em;line-height:1.1}
-h1{font-size:clamp(40px,7vw,80px);margin:56px 0 16px}h1 em{font-style:normal;color:var(--ac)}
-h2{font-size:clamp(28px,4vw,40px);margin:0 0 20px}
-section{padding:56px 0;border-bottom:1px solid var(--line)}.lead{font-size:20px;color:var(--mu);max-width:720px}
-.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;list-style:none;padding:0;margin:0}
-.pasos li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.pasos b{display:block;font-family:'Inter Tight';font-size:18px;margin:6px 0 4px}.pasos p{margin:0;color:var(--mu);font-size:15px}
-.pasos .prox{opacity:.75;border-style:dashed}
-.nota{background:#10221a;border:1px solid #1d4a33;border-radius:14px;padding:16px 20px;margin-top:20px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:28px}
-.par{margin:0}.cmp{position:relative;border-radius:12px;overflow:hidden;background:#000;touch-action:pan-y}
-.cmp img{display:block;width:100%;height:auto}.cmp .desp{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 0 0 var(--p))}
-.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;box-shadow:0 0 0 1px #0006;pointer-events:none}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.cmp input:focus-visible~.tag{outline:2px solid var(--ac)}
-.tag{position:absolute;top:10px;padding:3px 10px;border-radius:99px;background:#000a;font:400 11px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
-.tag.a{left:10px}.tag.d{right:10px;color:var(--ac)}
-figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px}figcaption span{color:var(--mu);font-size:14px}
-.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{margin:6px 0 8px;font-size:22px}.card p{margin:0 0 12px;color:var(--mu)}
-.btn{display:inline-block;padding:10px 18px;border-radius:99px;background:var(--ac);color:#04140b;text-decoration:none;font-weight:500;margin:4px 8px 0 0}
-.btn.s{background:transparent;color:var(--tx);border:1px solid var(--line)}
-ul.l{padding-left:20px}ul.l li{margin:6px 0}footer{padding:40px 0;color:var(--mu);font-size:14px}
-</style></head><body>
-<header><div class="w"><span class="mono">chichalabs · ag estudio</span><a class="mono" href="../">← volver al proyecto</a></div></header>
-<main class="w">
-<p class="mono" style="margin-top:48px">reunión inicial · martes 22/12 · 15 h</p>
-<h1>diseño final y <em>edición de fotos en masa</em></h1>
-<p class="lead">Lo que hablamos por WhatsApp, en una página: la web con la dirección B como base y un recurso creativo de la A, y el modelo para editar muchas fotos de obra de una vez, con resultados parejos y profesionales.</p>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Edición de fotos en masa para AG Estudio — ChichaLabs</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Cómo funciona el modelo de edición de fotos en masa para la web de AG Estudio, con antes y después reales.">
+  <meta name="theme-color" content="#0A0A0B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Edición de fotos en masa para AG Estudio — ChichaLabs">
+  <meta property="og:description" content="Cómo funciona el modelo y antes y después con fotos reales de las obras.">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://chichalabs.studio/propuestas/ag-estudio-bl2j0j/edicion-fotos/">
+  <meta property="og:image" content="https://chichalabs.studio/propuestas/ag-estudio-bl2j0j/og.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css?v=20260820">
+  <link rel="stylesheet" href="/propuestas/propuesta.css?v=20261026d">
+  <script>
+    // Modo presentación (una slide por pantalla) solo en pantallas grandes y con JS.
+    if (window.matchMedia && matchMedia('(min-width: 1100px) and (min-height: 700px)').matches) document.documentElement.classList.add('is-deck');
+  </script>
+  <style>
+    /* ═══ Deck de edición de fotos (solo esta página) ═══════════════════════
+       Sin JS o en pantallas chicas: se lee como scroll vertical.
+       Con JS en pantallas grandes (html.is-deck): una slide por pantalla.   */
 
-<section id="diseno">
-<p class="mono">01 · diseño</p><h2>B como base, con un toque de A</h2>
-<div class="dos">
-<div class="card"><p class="mono">la base</p><h3>dirección B</h3><p>Clara y fácil de leer para clientes 50+, con el contacto siempre visible. Suma servicios, experiencia previa (Ezeiza y Lexus), filtro por obras terminadas y en ejecución y botón de WhatsApp.</p><a class="btn" href="https://friendly-blueviolet-goat-07.hostingersite.com/b/" target="_blank" rel="noopener">ver la base</a></div>
-<div class="card"><p class="mono">el toque creativo</p><h3>la obra crece</h3><p>En la ficha de Yacht 139, la casa avanza foto a foto con el scroll, del terreno a la casa terminada. Corto, con botones anterior y siguiente, y opción de saltarlo.</p><a class="btn" href="https://friendly-blueviolet-goat-07.hostingersite.com/a/obras/yacht-139/" target="_blank" rel="noopener">ver el recurso</a><a class="btn s" href="https://friendly-blueviolet-goat-07.hostingersite.com/b/obras/yacht-139/" target="_blank" rel="noopener">ficha en B</a></div>
-</div>
-<p class="nota">Hoy definimos juntos dónde y cómo va el recurso. Con eso armamos el prototipo navegable de la versión final.</p>
-</section>
+    .wrap { max-width: 1240px; }
+    .topbar .deck-title { margin-left: auto; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar .back { margin-left: var(--space-2); }
+    @media (max-width: 640px) { .topbar .deck-title { display: none; } .topbar .back { margin-left: auto; } }
 
-<section id="como">
-<p class="mono">02 · edición de fotos</p><h2>cómo funciona el modelo</h2>
-<p class="lead" style="margin-bottom:24px">Son muchas fotos de celular, de distintos años y obras. En lugar de retocarlas una por una, pasan todas por el mismo proceso y salen con la misma calidad y el mismo estilo.</p>
-<ol class="pasos">
-<li><span class="mono">01</span><b>carga y orden</b><p>Fotos y HEIC del celular, orientadas y ordenadas por obra y fecha.</p></li>
-<li><span class="mono">02</span><b>control de calidad</b><p>Detecta fotos movidas, quemadas o repetidas para descartarlas.</p></li>
-<li><span class="mono">03</span><b>enderezado</b><p>Detecta las líneas verticales de la obra y endereza la foto.</p></li>
-<li><span class="mono">04</span><b>luz y color</b><p>Balance de blancos, exposición, contraste y color parejos en toda la serie.</p></li>
-<li class="prox"><span class="mono">05 · en desarrollo</span><b>limpieza con IA</b><p>Borra personas, objetos y desorden de obra. Elegimos qué foto se limpia y cuál no.</p></li>
-<li><span class="mono">06</span><b>exportación y revisión</b><p>Versiones livianas para la web y una revisión final nuestra, foto por foto.</p></li>
-</ol>
-<p class="nota">Lo que ves abajo es la <b>versión 0</b> del modelo: pasos 01, 03 y 04, más reducción de ruido y enfoque, todo automático y sin tocar a mano. En promedio tarda 0.9 s por foto. La limpieza con IA y la corrección de perspectiva completa entran en la versión final.</p>
-</section>
+    h1, h2, h3 { font-family: var(--font-display); color: var(--ink); }
+    .slide h2 { font-size: var(--fs-h2); line-height: var(--lh-snug); letter-spacing: -0.03em; font-weight: 700; margin: 0 0 var(--space-3); max-width: 24ch; }
+    .slide .intro { max-width: 44em; margin: 0 0 var(--space-6); }
+    .eyebrow { margin-bottom: var(--space-3); }
 
-<section id="antes-despues">
-<p class="mono">03 · antes y después</p><h2>8 fotos reales de AG</h2>
-<p class="lead" style="margin-bottom:28px">Arrastrá la línea para comparar.</p>
-<div class="grid">
-  <figure class="par">
-    <div class="cmp" style="--p:50%">
-      <img src="img/1-antes.webp" width="1600" height="1200" decoding="async" alt="antes: yacht 139 · llenado de losa">
-      <img class="desp" src="img/1-despues.webp" width="1600" height="1200" decoding="async" alt="después: yacht 139 · llenado de losa">
-      <span class="tag a">antes</span><span class="tag d">después</span>
-      <input type="range" min="0" max="100" value="50" aria-label="comparar antes y después: yacht 139 · llenado de losa">
-    </div>
-    <figcaption><b>yacht 139 · llenado de losa</b><span>orientación · balance de blancos · exposición · contraste local · color · enfoque · 1.35 s</span></figcaption>
-  </figure>
-  <figure class="par">
-    <div class="cmp" style="--p:50%">
-      <img src="img/2-antes.webp" width="1600" height="722" decoding="async" alt="antes: yacht 139 · estructura">
-      <img class="desp" src="img/2-despues.webp" width="1600" height="722" decoding="async" alt="después: yacht 139 · estructura">
-      <span class="tag a">antes</span><span class="tag d">después</span>
-      <input type="range" min="0" max="100" value="50" aria-label="comparar antes y después: yacht 139 · estructura">
-    </div>
-    <figcaption><b>yacht 139 · estructura</b><span>orientación · balance de blancos · exposición · contraste local · color · enfoque · 0.83 s</span></figcaption>
-  </figure>
-  <figure class="par">
-    <div class="cmp" style="--p:50%">
-      <img src="img/3-antes.webp" width="900" height="1600" decoding="async" alt="antes: yacht 139 · escalera">
-      <img class="desp" src="img/3-despues.webp" width="900" height="1600" decoding="async" alt="después: yacht 139 · escalera">
-      <span class="tag a">antes</span><span class="tag d">después</span>
-      <input type="range" min="0" max="100" value="50" aria-label="comparar antes y después: yacht 139 · escalera">
-    </div>
-    <figcaption><b>yacht 139 · escalera</b><span>orientación · balance de blancos · exposición · contraste local · color · enfoque · 0.88 s</span></figcaption>
-  </figure>
-  <figure class="par">
-    <div class="cmp" style="--p:50%">
-      <img src="img/4-antes.webp" width="1600" height="800" decoding="async" alt="antes: lexus · fachada de noche">
-      <img class="desp" src="img/4-despues.webp" width="1600" height="800" decoding="async" alt="después: lexus · fachada de noche">
-      <span class="tag a">antes</span><span class="tag d">después</span>
-      <input type="range" min="0" max="100" value="50" aria-label="comparar antes y después: lexus · fachada de noche">
-    </div>
-    <figcaption><b>lexus · fachada de noche</b><span>orientación · enderezado +4.2° · balance de blancos · exposición · contraste local · color · enfoque · 0.74 s</span></figcaption>
-  </figure>
-  <figure class="par">
-    <div class="cmp" style="--p:50%">
-      <img src="img/5-antes.webp" width="1600" height="1600" decoding="async" alt="antes: terminal b ezeiza · estructura">
-      <img class="desp" src="img/5-despues.webp" width="1600" height="1600" decoding="async" alt="después: terminal b ezeiza · estructura">
-      <span class="tag a">antes</span><span class="tag d">después</span>
-      <input type="range" min="0" max="100" value="50" aria-label="comparar antes y después: terminal b ezeiza · estructura">
-    </div>
-    <figcaption><b>terminal b ezeiza · estructura</b><span>orientación · balance de blancos · exposición · contraste local · color · reducción de ruido · enfoque · 1.88 s</span></figcaption>
-  </figure>
-  <figure class="par">
-    <div class="cmp" style="--p:50%">
-      <img src="img/6-antes.webp" width="1600" height="722" decoding="async" alt="antes: vallejos 2406 · interior">
-      <img class="desp" src="img/6-despues.webp" width="1600" height="722" decoding="async" alt="después: vallejos 2406 · interior">
-      <span class="tag a">antes</span><span class="tag d">después</span>
-      <input type="range" min="0" max="100" value="50" aria-label="comparar antes y después: vallejos 2406 · interior">
-    </div>
-    <figcaption><b>vallejos 2406 · interior</b><span>orientación · enderezado -4.6° · balance de blancos · exposición · contraste local · color · enfoque · 0.47 s</span></figcaption>
-  </figure>
-  <figure class="par">
-    <div class="cmp" style="--p:50%">
-      <img src="img/7-antes.webp" width="1600" height="716" decoding="async" alt="antes: san isidro labrador 495 · de noche">
-      <img class="desp" src="img/7-despues.webp" width="1600" height="716" decoding="async" alt="después: san isidro labrador 495 · de noche">
-      <span class="tag a">antes</span><span class="tag d">después</span>
-      <input type="range" min="0" max="100" value="50" aria-label="comparar antes y después: san isidro labrador 495 · de noche">
-    </div>
-    <figcaption><b>san isidro labrador 495 · de noche</b><span>orientación · balance de blancos · exposición · contraste local · color · reducción de ruido · enfoque · 0.78 s</span></figcaption>
-  </figure>
-  <figure class="par">
-    <div class="cmp" style="--p:50%">
-      <img src="img/8-antes.webp" width="1600" height="722" decoding="async" alt="antes: albanueva 58 · living">
-      <img class="desp" src="img/8-despues.webp" width="1600" height="722" decoding="async" alt="después: albanueva 58 · living">
-      <span class="tag a">antes</span><span class="tag d">después</span>
-      <input type="range" min="0" max="100" value="50" aria-label="comparar antes y después: albanueva 58 · living">
-    </div>
-    <figcaption><b>albanueva 58 · living</b><span>orientación · balance de blancos · exposición · contraste local · color · enfoque · 0.66 s</span></figcaption>
-  </figure>
-</div>
-</section>
+    /* ── Slides en modo scroll (por defecto) ── */
+    .slide { position: relative; padding: clamp(3.5rem, 9vw, 6rem) 0; border-top: 1px solid var(--line-2); overflow: hidden; }
+    .slide::before {
+      content: ""; position: absolute; left: 50%; top: -260px; width: 760px; height: 520px; transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(44, 229, 139, 0.08), transparent); pointer-events: none;
+    }
+    .slide > .wrap { position: relative; }
+    .s-cover { border-top: 0; }
 
-<section id="necesitamos">
-<p class="mono">04 · próximos pasos</p><h2>qué necesitamos del estudio</h2>
-<ul class="l">
-<li>Los álbumes completos de cada obra, con las fotos en la mejor calidad posible.</li>
-<li>Marcar las favoritas de cada obra.</li>
-<li>Avisar qué no se toca. Por ejemplo, operarios que conviene mostrar en las fotos de obra en curso.</li>
-<li>Cuando estén las fotos del fotógrafo profesional, pasan por el mismo proceso para que todo quede parejo.</li>
-</ul>
-</section>
+    /* Indicador de progreso en modo scroll */
+    .scroll-progress { position: fixed; top: 3.5rem; left: 0; right: 0; height: 2px; background: var(--green); transform: scaleX(0); transform-origin: 0 50%; z-index: var(--z-nav); pointer-events: none; }
+
+    /* ── Navegación del deck ── */
+    .deck-nav { display: none; }
+    html.is-deck .deck-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 3.75rem; z-index: var(--z-nav);
+      display: flex; align-items: center; background: rgba(10, 10, 11, 0.88);
+      backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
+      border-top: 1px solid var(--line-2);
+    }
+    .deck-nav .wrap { display: flex; align-items: center; gap: var(--space-4); }
+    .nav-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4em; height: 2.4rem; padding: 0 0.95rem;
+      background: var(--surface-1); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+      font: 500 var(--fs-xs)/1 var(--font-body); cursor: pointer; transition: border-color var(--t-fast), background var(--t-fast);
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--green-line); background: var(--surface-2); }
+    .nav-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+    .nav-btn:disabled { opacity: 0.35; cursor: default; }
+    .nav-btn svg { width: 1.1em; height: 1.1em; }
+    .nav-btn.next { background: var(--green); color: var(--ink-on-accent); border-color: var(--green); font-weight: 600; }
+    .nav-btn.next:hover:not(:disabled) { background: var(--green-bright); }
+    .segs { flex: 1; display: flex; gap: 4px; min-width: 0; }
+    .seg { flex: 1; height: 1.6rem; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; }
+    .seg::before { content: ""; display: block; width: 100%; height: 3px; border-radius: 2px; background: var(--surface-3); transition: background var(--t-mid); }
+    .seg.done::before { background: var(--green-dim); }
+    .seg[aria-current="step"]::before { background: var(--green); height: 4px; }
+    .seg:hover::before { background: var(--ink-3); }
+    .seg:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 2px; }
+    .count { color: var(--ink-3); min-width: 15ch; text-align: right; white-space: nowrap; }
+    .count b { color: var(--ink); font-weight: 500; }
+
+    /* ── Modo deck ── */
+    html.is-deck, html.is-deck body { height: 100%; overflow: hidden; }
+    html.is-deck .wrap { max-width: clamp(1240px, 88vw, 1720px); }
+    html.is-deck .scroll-progress { display: none; }
+    html.is-deck .deck { position: fixed; top: 3.5rem; bottom: 3.75rem; left: 0; right: 0; }
+    html.is-deck .slide {
+      position: absolute; inset: 0; padding: 0; border: 0; overflow-x: hidden; overflow-y: auto;
+      opacity: 0; visibility: hidden; transform: translateX(2.5rem);
+      transition: opacity 0.4s var(--ease-out-quint), transform 0.6s var(--ease-out-expo), visibility 0s linear 0.6s;
+      scrollbar-width: thin; scrollbar-color: var(--surface-3) transparent;
+    }
+    html.is-deck .slide.is-past { transform: translateX(-2.5rem); }
+    html.is-deck .slide.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    html.is-deck .slide > .wrap { min-height: 100%; display: flex; flex-direction: column; justify-content: safe center; padding-top: clamp(1rem, 3.5vh, 2.75rem); padding-bottom: clamp(1rem, 3.5vh, 2.75rem); }
+    html.is-deck .slide h2 { font-size: min(var(--fs-h2), 5.4vh); max-width: 26em; }
+    html.is-deck .slide .intro { margin-bottom: min(var(--space-6), 3.5vh); max-width: 62em; }
+    html.is-deck .ad > .wrap { height: 100%; }
+    html.is-deck body { font-size: min(var(--fs-body), 2.35vh); }
+
+    /* ── 01 · Portada ── */
+    .s-cover h1 { font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: -0.04em; font-weight: 700; margin: var(--space-5) 0 var(--space-5); max-width: 11ch; }
+    .s-cover .lead { font-size: var(--fs-lead); max-width: 30em; margin: 0; color: var(--ink-2); }
+    .kicker { color: var(--ink-3); margin: 0 0 var(--space-5); }
+    .s-cover .chip { align-self: flex-start; }
+    .cover-stats { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-6) 0 0; padding: 0; list-style: none; color: var(--ink-3); }
+    .cover-stats b { color: var(--ink); font-weight: 500; }
+    .keys-hint { display: none; color: var(--ink-3); margin: var(--space-5) 0 0; }
+    html.is-deck .keys-hint { display: block; }
+    .keys-hint kbd { font: inherit; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0.1em 0.45em; }
+
+    @property --cp { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+    .cover-media { --cp: 50%; position: relative; margin: var(--space-7) 0 0; aspect-ratio: 1600 / 719; border-radius: var(--radius-lg); overflow: hidden; background: #050506; border: 1px solid var(--line); }
+    .cover-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cover-media .c-despues { clip-path: inset(0 0 0 var(--cp)); }
+    .cover-media .c-line { position: absolute; top: 0; bottom: 0; left: var(--cp); width: 2px; margin-left: -1px; background: var(--ink); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 255, 255, 0.35); }
+    .cover-media .tag-c { position: absolute; bottom: 1rem; padding: 0.3em 0.8em; border-radius: var(--radius-pill); background: rgba(10, 10, 11, 0.72); color: var(--ink); font-size: 0.6875rem; }
+    .cover-media .tag-c.a { right: calc(100% - var(--cp) + 0.75rem); }
+    .cover-media .tag-c.d { left: calc(var(--cp) + 0.75rem); color: var(--green); }
+    .cover-media .shade { display: none; }
+    html.is-deck .s-cover > .wrap { z-index: 1; }
+    html.is-deck .s-cover .cover-media { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; border: 0; border-radius: 0; animation: barrido 9s var(--ease-in-out) 0.8s infinite; --cp: 60%; }
+    html.is-deck .s-cover .cover-media .shade { display: block; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 10, 11, 0.94) 0%, rgba(10, 10, 11, 0.82) 30%, rgba(10, 10, 11, 0.25) 52%, transparent 62%), linear-gradient(0deg, rgba(10, 10, 11, 0.55), transparent 22%); }
+    html.is-deck .s-cover h1 { font-size: min(var(--fs-display), 10.5vh); }
+    html.is-deck .s-cover::before { display: none; }
+    @keyframes barrido { 0%, 100% { --cp: 60%; } 50% { --cp: 84%; } }
+    @media (prefers-reduced-motion: reduce) { html.is-deck .s-cover .cover-media { animation: none; --cp: 70%; } }
+
+    /* ── 02 · El problema ── */
+    .probs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); margin: 0; }
+    .prob { margin: 0; background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .prob .thumb { aspect-ratio: 4 / 3; overflow: hidden; background: #050506; position: relative; }
+    .prob .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prob .thumb span { position: absolute; top: 0.6rem; left: 0.6rem; padding: 0.2em 0.7em; border-radius: var(--radius-pill); background: rgba(10, 10, 11, 0.72); color: var(--ink-2); font-size: 0.625rem; }
+    .prob figcaption { padding: var(--space-4); font-size: var(--fs-sm); line-height: 1.5; }
+    .prob figcaption b { display: block; font-family: var(--font-display); color: var(--ink); font-size: 1.0625rem; font-weight: 600; margin-bottom: 0.15rem; }
+    .need { margin-top: var(--space-5); display: flex; gap: var(--space-4); align-items: center; }
+    .need p { margin: 0; font-size: var(--fs-body); color: var(--ink); }
+    .need svg { width: 1.6rem; height: 1.6rem; flex-shrink: 0; color: var(--green); }
+    html.is-deck .prob .thumb { aspect-ratio: auto; height: min(14rem, 24vh); }
+    html.is-deck .need { margin-top: min(var(--space-5), 2.6vh); }
+    @media (max-width: 860px) { .probs { grid-template-columns: 1fr 1fr; } }
+
+    /* ── 03 · Cómo funciona ── */
+    .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); position: relative; counter-reset: paso; }
+    .flow::before { content: ""; position: absolute; top: 1.5rem; left: 1.5rem; right: calc((100% - 5 * var(--space-3)) / 6 - 1.5rem); height: 1px; background: linear-gradient(90deg, var(--green-line), var(--green-line) 80%, var(--st-warn-line)); }
+    .flow li { position: relative; display: flex; flex-direction: column; }
+    .flow .ico { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--green-line); color: var(--green); position: relative; }
+    .flow .ico svg { width: 1.35rem; height: 1.35rem; }
+    .flow .body { margin-top: var(--space-4); padding: var(--space-4); background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); flex: 1; }
+    .flow .n { color: var(--green); font-size: 0.6875rem; }
+    .flow h3 { font-size: 1.0625rem; letter-spacing: var(--tracking-snug); line-height: var(--lh-snug); margin: 0.3rem 0 0.4rem; }
+    .flow p { margin: 0; font-size: var(--fs-xs); line-height: 1.55; }
+    .flow .human .ico { border-color: var(--st-warn-line); color: var(--st-warn); }
+    .flow .human .n { color: var(--st-warn); }
+    .flow .human .body { border-color: var(--st-warn-line); background: linear-gradient(180deg, var(--st-warn-bg), transparent 70%), var(--surface-1); }
+    .io { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: var(--space-3); margin-top: min(var(--space-5), 3vh); }
+    .io div { padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius); font-size: var(--fs-xs); line-height: 1.55; }
+    .io .mono { display: block; color: var(--ink-3); font-size: 0.625rem; margin-bottom: 0.2rem; }
+    @media (max-width: 1080px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-5); } .flow::before { display: none; } }
+    @media (max-width: 640px) {
+      .flow { grid-template-columns: 1fr; gap: 0; }
+      .flow li { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-4); padding-bottom: var(--space-4); }
+      .flow li:not(:last-child)::after { content: ""; position: absolute; left: 1.5rem; top: 3rem; bottom: 0; width: 1px; background: var(--green-line); }
+      .flow .body { margin-top: 0; }
+      .io { grid-template-columns: 1fr; }
+    }
+
+    /* ── 04–08 · Antes y después ── */
+    .ad-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; margin-bottom: min(var(--space-5), 2.6vh); }
+    .ad-head h2 { margin-bottom: 0; }
+    .ad-head .intro { margin: var(--space-2) 0 0; font-size: var(--fs-sm); }
+    .switch { display: none; gap: 4px; padding: 4px; background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .switch button { display: inline-flex; align-items: baseline; gap: 0.5em; padding: 0.55em 0.9em; border: 0; border-radius: 7px; background: none; color: var(--ink-3); font: 500 var(--fs-xs)/1.2 var(--font-body); cursor: pointer; white-space: nowrap; transition: background var(--t-fast), color var(--t-fast); }
+    .switch button .mono { font-size: 0.625rem; }
+    .switch button:hover { color: var(--ink); }
+    .switch button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); }
+    .switch button[aria-pressed="true"] .mono { color: var(--green); }
+    .switch button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+    html.is-deck .switch { display: inline-flex; }
+
+    .pairs { display: grid; gap: var(--space-8); }
+    .pair { display: grid; gap: var(--space-5); }
+    .media { min-width: 0; }
+    .info { min-width: 0; }
+    .info .obra { color: var(--ink-3); margin: 0 0 var(--space-2); font-size: 0.6875rem; }
+    .info h3 { font-size: var(--fs-h3); letter-spacing: var(--tracking-snug); line-height: var(--lh-snug); margin: 0 0 var(--space-3); }
+    .info .nota { margin: 0 0 var(--space-4); font-size: var(--fs-sm); line-height: 1.6; }
+    .info .lbl { color: var(--ink-3); font-size: 0.625rem; margin: 0 0 var(--space-2); }
+    .pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+    .pasos li { font-size: 0.71875rem; line-height: 1.3; padding: 0.28em 0.65em; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink-2); }
+    .pasos li.key { border-color: var(--green-line); background: var(--green-wash); color: var(--green); }
+    .info .meta-p { margin: var(--space-4) 0 0; color: var(--ink-3); font-size: 0.625rem; line-height: 1.7; }
+    .info .meta-p b { color: var(--ink-2); font-weight: 500; }
+
+    /* Comparador antes/después */
+    .cmp {
+      --p: 50%; position: relative; width: min(100%, calc(76svh * var(--ar))); aspect-ratio: var(--ar); margin: 0 auto;
+      border-radius: var(--radius); overflow: hidden; background: #050506; border: 1px solid var(--line);
+      touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; -webkit-user-drag: none; }
+    .cmp .despues { clip-path: inset(0 0 0 var(--p)); }
+    .cmp .linea { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: var(--ink); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3); pointer-events: none; }
+    .cmp .knob {
+      position: absolute; top: 50%; left: 50%; width: 2.75rem; height: 2.75rem; transform: translate(-50%, -50%);
+      display: grid; place-items: center; border-radius: 50%; background: rgba(10, 10, 11, 0.78); border: 2px solid var(--ink);
+      color: var(--ink); box-shadow: var(--shadow); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      transition: border-color var(--t-fast), transform var(--t-mid) var(--ease-out-quint);
+    }
+    .cmp .knob svg { width: 1.3rem; height: 1.3rem; }
+    .cmp:hover .knob, .cmp.dragging .knob { border-color: var(--green); color: var(--green); }
+    .cmp.dragging .knob { transform: translate(-50%, -50%) scale(1.08); }
+    .cmp:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--green); }
+    .cmp:focus-visible .knob { border-color: var(--green); color: var(--green); }
+    .cmp .tag-c { position: absolute; top: 0.75rem; padding: 0.3em 0.8em; border-radius: var(--radius-pill); background: rgba(10, 10, 11, 0.72); color: var(--ink); font-size: 0.625rem; pointer-events: none; transition: opacity var(--t-mid); }
+    .cmp .tag-c.a { left: 0.75rem; }
+    .cmp .tag-c.d { right: 0.75rem; color: var(--green); }
+    .cmp.lo .tag-c.a, .cmp.hi .tag-c.d { opacity: 0; }
+
+    /* En el deck: imagen a la izquierda, datos a la derecha, un ejemplo por vez */
+    html.is-deck .ad > .wrap { justify-content: flex-start; }
+    html.is-deck .pairs { flex: 1; min-height: 0; position: relative; display: block; container-type: size; }
+    html.is-deck .pair { position: absolute; inset: 0; grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem); gap: clamp(1.25rem, 2.5vw, 2.5rem); align-items: start; opacity: 0; visibility: hidden; transition: opacity 0.35s var(--ease-out-quint), visibility 0s linear 0.35s; }
+    html.is-deck .pair.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
+    html.is-deck .pair.vert { grid-template-columns: auto minmax(17rem, 23rem); justify-content: center; align-items: center; gap: clamp(2rem, 4vw, 4rem); }
+    html.is-deck .cmp { width: min(100%, calc(100cqh * var(--ar))); margin: 0; }
+    html.is-deck .pair.vert .cmp { width: min(calc(100cqw - 29rem), calc(100cqh * var(--ar))); }
+    html.is-deck .info { max-height: 100cqh; overflow-y: auto; padding-right: 2px; }
+    html.is-deck .info .nota { font-size: min(var(--fs-sm), 2.1vh); }
+
+    @media (min-width: 900px) {
+      .pair { grid-template-columns: minmax(0, 1fr) 20rem; align-items: center; gap: var(--space-6); }
+    }
+
+    /* ── 09 · Automático y a mano ── */
+    .split .card h3 { font-size: var(--fs-h3); margin-bottom: var(--space-2); }
+    .split .card .tag { margin-bottom: var(--space-3); }
+    .split .checks { margin-top: var(--space-4); }
+    .split .checks li { margin-bottom: min(var(--space-3), 1.5vh); }
+    .split .hand .tag { color: var(--st-warn); }
+    .split .hand { border-color: var(--st-warn-line); background: radial-gradient(120% 80% at 100% 0%, var(--st-warn-bg), transparent 60%), var(--surface-1); }
+    .split .hand .checks li::before { border-color: var(--st-warn); }
+    .rule { display: flex; align-items: center; gap: var(--space-3); margin: min(var(--space-5), 3vh) 0 0; color: var(--ink); font-weight: 500; }
+    .rule svg { width: 1.4rem; height: 1.4rem; color: var(--green); flex-shrink: 0; }
+
+    /* ── 10 · Números ── */
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+    .kpi { padding: var(--space-4) var(--space-5); background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); }
+    .kpi .k-l { color: var(--ink-3); font-size: var(--fs-xs); margin: 0; }
+    .kpi .k-v { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; color: var(--ink); font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem); line-height: 1.05; margin: 0.25rem 0 0.2rem; }
+    .kpi .k-v small { font-size: 0.5em; letter-spacing: -0.01em; color: var(--ink-2); font-weight: 500; margin-left: 0.15em; }
+    .kpi .k-s { color: var(--ink-3); font-size: var(--fs-xs); margin: 0; }
+    .kpi.hl { border-color: var(--green-line); background: radial-gradient(120% 90% at 100% 0%, rgba(44, 229, 139, 0.09), transparent 60%), var(--surface-1); }
+    .kpi.hl .k-v { color: var(--green); }
+    html.is-deck .kpi .k-v { font-size: min(clamp(2rem, 1.2rem + 2.6vw, 3.25rem), 5.6vh); }
+    html.is-deck .kpi { padding: min(1rem, 1.8vh) 1.25rem; }
+    .nums { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--space-3); margin-top: var(--space-3); }
+    .nums .card h3 { font-size: 1.0625rem; margin-bottom: 0.2rem; }
+    .nums .card .sub-l { margin: 0 0 var(--space-4); color: var(--ink-3); font-size: var(--fs-xs); }
+    .bars-box { position: relative; padding-top: 1.3rem; }
+    .bars { margin: 0; padding: 0; list-style: none; }
+    .bars li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 4.2rem; align-items: center; gap: var(--space-3); padding: min(0.14rem, 0.3vh) 0; border-radius: 6px; font-size: var(--fs-xs); }
+    .bars li:hover { background: var(--surface-2); }
+    .bars .b-n { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bars .b-t { position: relative; height: 14px; }
+    .bars .b-t i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: var(--ink-3); opacity: 0.55; border-radius: 0 4px 4px 0; }
+    .bars li.em .b-t i { background: var(--green); opacity: 1; }
+    .bars li.em .b-n { color: var(--ink); }
+    .bars .b-v { color: var(--ink); text-align: right; font-family: var(--font-mono); font-size: 0.75rem; white-space: nowrap; }
+    .bars-box .avg { position: absolute; top: 0; bottom: 0; left: calc(11rem + var(--space-3) + (100% - 11rem - 4.2rem - 2 * var(--space-3)) * 0.252); border-left: 1.5px dashed var(--ink-3); pointer-events: none; }
+    .bars-box .avg em { font-style: normal; }
+    @media (max-width: 640px) { .bars-box .avg em { display: none; } }
+    .bars-box .avg span { position: absolute; top: -0.1rem; left: 0.4rem; white-space: nowrap; color: var(--ink-3); font-size: 0.625rem; }
+    .equipo { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-4); }
+    .equipo .w2 { grid-column: 1 / -1; }
+    .equipo div { display: grid; gap: 0.1rem; }
+    .equipo dt { color: var(--ink-3); font-size: 0.625rem; }
+    .equipo dd { margin: 0; color: var(--ink); font-size: var(--fs-sm); }
+    .equipo dd span { color: var(--ink-3); }
+    html.is-deck .nums .card.lg { padding: min(1.5rem, 2.6vh) clamp(1.25rem, 2vw, 1.5rem); }
+    @media (max-width: 860px) { .kpis { grid-template-columns: 1fr 1fr; } .nums { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .bars li { grid-template-columns: 7.5rem minmax(0, 1fr) 3.9rem; gap: var(--space-2); } .bars-box .avg { left: calc(7.5rem + var(--space-2) + (100% - 7.5rem - 3.9rem - 2 * var(--space-2)) * 0.252); } }
+
+    /* ── 11 · Qué necesitamos ── */
+    .needs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); counter-reset: nec; }
+    .needs .card { display: flex; flex-direction: column; }
+    .needs .num { font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; letter-spacing: -0.04em; color: var(--green); line-height: 1; margin-bottom: var(--space-4); }
+    .needs h3 { font-size: 1.1875rem; }
+    .needs p { line-height: 1.6; }
+    .drive { display: flex; align-items: center; gap: var(--space-3); margin-top: min(var(--space-5), 3vh); }
+    .drive p { margin: 0; color: var(--ink); }
+    .drive svg { width: 1.4rem; height: 1.4rem; color: var(--green); flex-shrink: 0; }
+    @media (max-width: 1000px) { .needs { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .needs { grid-template-columns: 1fr; } }
+
+    /* ── 12 · Cierre ── */
+    .close { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+    .close h2 { font-size: var(--fs-h1); letter-spacing: -0.035em; max-width: 14ch; }
+    html.is-deck .close h2 { font-size: min(var(--fs-h1), 7vh); }
+    .route { list-style: none; margin: var(--space-5) 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+    .route li { display: inline-flex; align-items: center; gap: var(--space-2); }
+    .route li span { padding: 0.4em 0.9em; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink); font-size: var(--fs-xs); }
+    .route li:last-child span { border-color: var(--green-line); background: var(--green-wash); color: var(--green); }
+    .route li + li::before { content: "→"; color: var(--ink-3); }
+    .close .cta-actions { margin-top: var(--space-6); }
+    .mosaic { margin: 0; display: grid; grid-template-columns: 1fr 1fr 0.62fr; grid-template-rows: 1fr 1fr; gap: 8px; height: min(30rem, 58vh); }
+    .mosaic .t { position: relative; border-radius: var(--radius-sm); overflow: hidden; background: #050506; }
+    .mosaic .t img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mosaic .t.tall { grid-row: span 2; }
+    .mosaic .t span { position: absolute; left: 0.5rem; bottom: 0.5rem; max-width: calc(100% - 1rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0.2em 0.6em; border-radius: var(--radius-pill); background: rgba(10, 10, 11, 0.72); color: var(--ink-2); font-size: 0.5625rem; }
+    .mosaic-wrap figcaption { margin-top: var(--space-3); color: var(--ink-3); font-size: var(--fs-xs); }
+    .mosaic-wrap { margin: 0; }
+    @media (max-width: 899px) {
+      .close { grid-template-columns: 1fr; }
+      .mosaic { height: auto; grid-template-rows: auto auto; }
+      .mosaic .t:not(.tall) { aspect-ratio: 16 / 10; }
+    }
+
+    /* ── Deck en pantallas bajas (laptops) ── */
+    @media (max-height: 860px) {
+      html.is-deck .kpi .k-s { display: none; }
+      html.is-deck .bars li { padding: 0; }
+      html.is-deck .nums .card .sub-l { margin-bottom: var(--space-2); }
+      html.is-deck .info h3 { font-size: 1.375rem; margin-bottom: var(--space-2); }
+      html.is-deck .info .nota { line-height: 1.5; margin-bottom: var(--space-3); }
+      html.is-deck .pasos li { font-size: 0.6875rem; }
+      html.is-deck .info .meta-p { margin-top: var(--space-3); }
+      html.is-deck .split .card.lg { padding: 1.1rem 1.4rem; }
+      html.is-deck .split .card h3 { font-size: 1.3125rem; }
+      html.is-deck .split .checks { margin-top: var(--space-3); font-size: 0.875rem; }
+      html.is-deck .split .checks li { margin-bottom: 0.3rem; }
+      html.is-deck .flow .body { padding: var(--space-3) var(--space-4); }
+      html.is-deck .flow .body { margin-top: var(--space-3); }
+      html.is-deck .slide > .wrap { padding-top: clamp(0.75rem, 2.4vh, 2rem); padding-bottom: clamp(0.75rem, 2.4vh, 2rem); }
+      html.is-deck .prob .thumb { height: min(14rem, 22vh); }
+    }
+
+    /* ── Mobile: modo scroll ── */
+    @media (max-width: 640px) {
+      .slide .intro { margin-bottom: var(--space-5); }
+      .need { align-items: flex-start; }
+      .kpi { padding: var(--space-4); }
+      .cmp { width: min(100%, calc(74svh * var(--ar))); }
+    }
+    @media (max-width: 480px) { .probs { gap: var(--space-3); } .prob figcaption { padding: var(--space-3); font-size: var(--fs-xs); } }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="ChichaLabs Studio · volver al proyecto de AG Estudio">[ CHICHALABS ]<small>STUDIO</small></a>
+    <span class="deck-title mono">AG Estudio · Edición de fotos en masa</span>
+    <a class="dl-mini back mono" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6m0 0 5-5m-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Volver al proyecto</span></a>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<main class="deck" id="deck" aria-roledescription="presentación" aria-label="Edición de fotos en masa">
+
+  <!-- 01 · Portada -->
+  <section class="slide s-cover is-active" id="s1" aria-roledescription="slide" aria-label="1 de 12: Portada">
+    <div class="wrap">
+      <p class="kicker mono">AG Estudio · Reunión inicial · 22/12</p>
+      <span class="chip mono">[ Modelo de edición ]</span>
+      <h1>Edición de fotos <span class="accent">en masa</span></h1>
+      <p class="lead">Cómo llevamos todas las fotos de obra del estudio a un nivel profesional y parejo para la web, sin retocarlas una por una.</p>
+      <ul class="cover-stats mono">
+        <li><b>33</b> fotos de prueba</li>
+        <li><b>7</b> obras</li>
+        <li><b>3,78 s</b> por foto</li>
+      </ul>
+      <p class="keys-hint mono">Avanzá con <kbd>→</kbd> o con los botones de abajo</p>
+    </div>
+    <figure class="cover-media">
+      <img class="c-antes" src="img/3-antes.webp" srcset="img/3-antes-sm.webp 800w, img/3-antes.webp 1600w" sizes="100vw" width="1600" height="716" alt="Antes: San Isidro Labrador 495 de noche, foto original oscura">
+      <img class="c-despues" src="img/3-despues.webp" srcset="img/3-despues-sm.webp 800w, img/3-despues.webp 1600w" sizes="100vw" width="1600" height="719" alt="Después: la misma foto editada por el modelo">
+      <span class="shade" aria-hidden="true"></span>
+      <span class="c-line" aria-hidden="true"></span>
+      <span class="tag-c a mono" aria-hidden="true">Antes</span>
+      <span class="tag-c d mono" aria-hidden="true">Después</span>
+    </figure>
+  </section>
+
+  <!-- 02 · El problema -->
+  <section class="slide" id="s2" aria-roledescription="slide" aria-label="2 de 12: El problema">
+    <div class="wrap">
+      <p class="eyebrow mono">02 · El problema</p>
+      <h2>Muchas fotos de celular, cada una por su lado</h2>
+      <p class="intro">Sacadas en la obra, en distintos años y con distinta luz. Sueltas pasan, pero juntas en la web se notan las diferencias.</p>
+      <div class="probs">
+        <figure class="prob">
+          <div class="thumb"><img src="img/8-antes-sm.webp" width="800" height="361" loading="lazy" decoding="async" alt="Foto original de Yacht 139 tomada desde abajo: la obra parece caerse hacia atrás"><span class="mono">Original</span></div>
+          <figcaption><b>Torcidas</b>Tomadas desde abajo, con las verticales cayéndose.</figcaption>
+        </figure>
+        <figure class="prob">
+          <div class="thumb"><img src="img/3-antes-sm.webp" width="800" height="358" loading="lazy" decoding="async" alt="Foto original de San Isidro Labrador 495 de noche, muy oscura"><span class="mono">Original</span></div>
+          <figcaption><b>Oscuras</b>De noche o con poca luz, y con ruido.</figcaption>
+        </figure>
+        <figure class="prob">
+          <div class="thumb"><img src="img/2-antes-sm.webp" width="800" height="361" loading="lazy" decoding="async" alt="Foto original de la cocina de Albanueva 57 con una dominante naranja"><span class="mono">Original</span></div>
+          <figcaption><b>Con otro color</b>La luz artificial las tiñe de amarillo y naranja.</figcaption>
+        </figure>
+        <figure class="prob">
+          <div class="thumb"><img src="img/4-antes-sm.webp" width="400" height="800" loading="lazy" decoding="async" style="object-position: 50% 64%" alt="Foto original de la obra de Aeropuertos Argentina 2000 con operarios trabajando"><span class="mono">Original</span></div>
+          <figcaption><b>Con gente y desorden</b>Operarios, objetos sueltos, el reflejo o la sombra de quien saca la foto.</figcaption>
+        </figure>
+      </div>
+      <div class="card note need">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p><strong>La web necesita lo contrario:</strong> que todas se vean profesionales y parejas, con el mismo estilo de obra a obra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Cómo funciona -->
+  <section class="slide" id="s3" aria-roledescription="slide" aria-label="3 de 12: Cómo funciona">
+    <div class="wrap">
+      <p class="eyebrow mono">03 · Cómo funciona</p>
+      <h2>Todas las fotos pasan por el mismo proceso</h2>
+      <p class="intro">Un modelo que corre en nuestra computadora, con placa de video: seis pasos, siempre en el mismo orden.</p>
+      <ol class="flow">
+        <li>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h11v11H4zM8 4h12v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m6.5 14 2.5-3 2 2 1.5-1.5L14 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="body"><span class="n mono">01</span><h3>Carga y control</h3><p>Lee las fotos del celular (HEIC y JPG), las orienta y ordena por obra y fecha. Marca las movidas, quemadas o repetidas.</p></div>
+        </li>
+        <li>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.2l-1.8-5.6-5.7-1.8L10.2 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 16.5v4M17 18.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <div class="body"><span class="n mono">02</span><h3>Limpieza con IA</h3><p>Detecta personas y objetos sueltos y los borra rellenando el fondo. En obras en curso se pueden conservar los operarios.</p></div>
+        </li>
+        <li>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 20V8l5-4 5 4v12M7 20h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 3v18M20.5 3v18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 2.5"/></svg></span>
+          <div class="body"><span class="n mono">03</span><h3>Verticales</h3><p>Endereza la foto y pone las verticales a plomo, como en fotografía de arquitectura. Si la corrección es muy fuerte, corrige en parte y avisa.</p></div>
+        </li>
+        <li>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <div class="body"><span class="n mono">04</span><h3>Luz y color</h3><p>Balance de blancos, exposición, sombras y luces, y un mismo look para toda la serie: natural, limpio, apenas cálido.</p></div>
+        </li>
+        <li>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 15v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="body"><span class="n mono">05</span><h3>Mejora y exportación</h3><p>Reduce el ruido de las nocturnas, reescala con IA si la foto es chica, enfoca para pantalla y exporta en las medidas de la web.</p></div>
+        </li>
+        <li class="human">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <div class="body"><span class="n mono">06 · A mano</span><h3>Revisión humana</h3><p>Una hoja de antes y después para aprobar foto por foto antes de publicar.</p></div>
+        </li>
+      </ol>
+      <div class="io">
+        <div><span class="mono">Entra</span>Las fotos tal como están en el celular o en el Drive, de cualquier año.</div>
+        <div><span class="mono">Sale</span>Un máster JPG y WebP de 2000 y 900 px por foto, con nombre por obra y en orden de fecha.</div>
+        <div><span class="mono">Modelos de IA</span>YOLO11 detecta, LaMa borra y Real-ESRGAN reescala, todo en la placa de video.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Antes y después: verticales -->
+  <section class="slide ad" id="s4" aria-roledescription="slide" aria-label="4 de 12: Antes y después, verticales">
+    <div class="wrap">
+      <div class="ad-head">
+        <div>
+          <p class="eyebrow mono">04 · Antes y después</p>
+          <h2>Verticales a plomo</h2>
+          <p class="intro">Arrastrá la línea para comparar. El antes es la foto original, solo orientada.</p>
+        </div>
+        <div class="switch" role="group" aria-label="Ejemplos de esta slide">
+          <button type="button" aria-pressed="true" data-i="0"><span class="mono">01</span>San Isidro Labrador 495</button>
+          <button type="button" aria-pressed="false" data-i="1"><span class="mono">02</span>Yacht 139</button>
+        </div>
+      </div>
+      <div class="pairs">
+        <article class="pair is-on">
+          <div class="media">
+            <div class="cmp" role="slider" tabindex="0" aria-label="Comparar antes y después: verticales paralelas, San Isidro Labrador 495" aria-describedby="nota-1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal" style="--ar: 2.2039">
+              <img class="antes" src="img/1-antes.webp" srcset="img/1-antes-sm.webp 800w, img/1-antes.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="716" loading="lazy" decoding="async" alt="Antes: foto original de la casa">
+              <img class="despues" src="img/1-despues.webp" srcset="img/1-despues-sm.webp 800w, img/1-despues.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="726" loading="lazy" decoding="async" alt="Después: la casa con las verticales corregidas">
+              <span class="linea" aria-hidden="true"></span>
+              <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="tag-c a mono" aria-hidden="true">Antes</span><span class="tag-c d mono" aria-hidden="true">Después</span>
+            </div>
+          </div>
+          <div class="info">
+            <p class="obra mono">San Isidro Labrador 495</p>
+            <h3>Verticales paralelas</h3>
+            <p class="nota" id="nota-1">La cámara apuntaba hacia arriba y la casa se caía hacia atrás. El modelo detecta las aristas verticales y las endereza, como un fotógrafo de arquitectura. Se pierde solo un 5 % de bordes y las paredes blancas siguen blancas.</p>
+            <p class="lbl mono">Qué se aplicó</p>
+            <ul class="pasos">
+              <li class="key">Verticales corregidas</li><li>Balance de blancos</li><li>Exposición −0,3 EV</li><li>Sombras y altas luces</li><li>Contraste local</li><li>Look AG, apenas cálido</li><li>Enfoque y exportación</li>
+            </ul>
+            <p class="meta-p mono"><b>2,85 s</b> · Al enderezar cambia un poco el encuadre</p>
+          </div>
+        </article>
+        <article class="pair">
+          <div class="media">
+            <div class="cmp" role="slider" tabindex="0" aria-label="Comparar antes y después: perspectiva extrema, Yacht 139" aria-describedby="nota-8" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal" style="--ar: 2">
+              <img class="antes" src="img/8-antes.webp" srcset="img/8-antes-sm.webp 800w, img/8-antes.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="722" loading="lazy" decoding="async" alt="Antes: la obra tomada desde abajo, parece caerse hacia atrás">
+              <img class="despues" src="img/8-despues.webp" srcset="img/8-despues-sm.webp 800w, img/8-despues.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="800" loading="lazy" decoding="async" alt="Después: la obra con puntales y losa a plomo">
+              <span class="linea" aria-hidden="true"></span>
+              <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="tag-c a mono" aria-hidden="true">Antes</span><span class="tag-c d mono" aria-hidden="true">Después</span>
+            </div>
+          </div>
+          <div class="info">
+            <p class="obra mono">Yacht 139</p>
+            <h3>Perspectiva extrema, a plomo</h3>
+            <p class="nota" id="nota-8">Tomada desde abajo con la cámara muy inclinada: la obra parecía caerse hacia atrás. El modelo lleva los puntales y la losa a plomo. Es una corrección fuerte y se conserva el 76 % de la foto; si se perdiera demasiado, corrige solo en parte y avisa.</p>
+            <p class="lbl mono">Qué se aplicó</p>
+            <ul class="pasos">
+              <li class="key">Verticales corregidas</li><li>Formato final 2:1</li><li>Balance de blancos</li><li>Exposición −0,2 EV</li><li>Sombras y altas luces</li><li>Contraste local</li><li>Look AG, apenas cálido</li><li>Enfoque y exportación</li>
+            </ul>
+            <p class="meta-p mono"><b>1,72 s</b> · Al enderezar cambia el encuadre</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · Antes y después: luz y color -->
+  <section class="slide ad" id="s5" aria-roledescription="slide" aria-label="5 de 12: Antes y después, luz y color">
+    <div class="wrap">
+      <div class="ad-head">
+        <div>
+          <p class="eyebrow mono">05 · Antes y después</p>
+          <h2>Luz y color reales</h2>
+          <p class="intro">El blanco vuelve a ser blanco y la noche se ve, sin que parezca de día.</p>
+        </div>
+        <div class="switch" role="group" aria-label="Ejemplos de esta slide">
+          <button type="button" aria-pressed="true" data-i="0"><span class="mono">01</span>Albanueva 57</button>
+          <button type="button" aria-pressed="false" data-i="1"><span class="mono">02</span>San Isidro Labrador 495</button>
+        </div>
+      </div>
+      <div class="pairs">
+        <article class="pair is-on">
+          <div class="media">
+            <div class="cmp" role="slider" tabindex="0" aria-label="Comparar antes y después: color real, Albanueva 57" aria-describedby="nota-2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal" style="--ar: 2.2695">
+              <img class="antes" src="img/2-antes.webp" srcset="img/2-antes-sm.webp 800w, img/2-antes.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="722" loading="lazy" decoding="async" alt="Antes: la cocina con una dominante amarilla y naranja">
+              <img class="despues" src="img/2-despues.webp" srcset="img/2-despues-sm.webp 800w, img/2-despues.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="705" loading="lazy" decoding="async" alt="Después: la cocina con paredes y techo blancos">
+              <span class="linea" aria-hidden="true"></span>
+              <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="tag-c a mono" aria-hidden="true">Antes</span><span class="tag-c d mono" aria-hidden="true">Después</span>
+            </div>
+          </div>
+          <div class="info">
+            <p class="obra mono">Albanueva 57</p>
+            <h3>Color real, sin filtro</h3>
+            <p class="nota" id="nota-2">La foto del celular tenía una dominante amarilla y naranja por la luz artificial. El balance de blancos devuelve el blanco a paredes y techo sin enfriar la madera, y las verticales del gran angular quedan derechas.</p>
+            <p class="lbl mono">Qué se aplicó</p>
+            <ul class="pasos">
+              <li class="key">Balance de blancos</li><li>Verticales corregidas</li><li>Exposición −0,1 EV</li><li>Sombras y altas luces</li><li>Contraste local</li><li>Look AG, apenas cálido</li><li>Enfoque y exportación</li>
+            </ul>
+            <p class="meta-p mono"><b>1,77 s</b> · Al enderezar cambia un poco el encuadre</p>
+          </div>
+        </article>
+        <article class="pair">
+          <div class="media">
+            <div class="cmp" role="slider" tabindex="0" aria-label="Comparar antes y después: noche recuperada, San Isidro Labrador 495" aria-describedby="nota-3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal" style="--ar: 2.2253">
+              <img class="antes" src="img/3-antes.webp" srcset="img/3-antes-sm.webp 800w, img/3-antes.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="716" loading="lazy" decoding="async" alt="Antes: la casa de noche, casi a oscuras">
+              <img class="despues" src="img/3-despues.webp" srcset="img/3-despues-sm.webp 800w, img/3-despues.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" width="1600" height="719" loading="lazy" decoding="async" alt="Después: la casa de noche, legible y con el cielo oscuro">
+              <span class="linea" aria-hidden="true"></span>
+              <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="tag-c a mono" aria-hidden="true">Antes</span><span class="tag-c d mono" aria-hidden="true">Después</span>
+            </div>
+          </div>
+          <div class="info">
+            <p class="obra mono">San Isidro Labrador 495</p>
+            <h3>Noche recuperada</h3>
+            <p class="nota" id="nota-3">Foto nocturna oscura: se sube la exposición cuidando las luces, se reduce el ruido y se mantiene el negro del cielo para que siga siendo una foto de noche.</p>
+            <p class="lbl mono">Qué se aplicó</p>
+            <ul class="pasos">
+              <li class="key">Exposición +1,3 EV</li><li class="key">Reducción de ruido</li><li>Verticales corregidas</li><li>Balance de blancos</li><li>Sombras y altas luces</li><li>Contraste local</li><li>Look AG, apenas cálido</li><li>Enfoque y exportación</li>
+            </ul>
+            <p class="meta-p mono"><b>14,63 s</b> · Mismo encuadre</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · Antes y después: limpieza con IA -->
+  <section class="slide ad" id="s6" aria-roledescription="slide" aria-label="6 de 12: Antes y después, limpieza con IA">
+    <div class="wrap">
+      <div class="ad-head">
+        <div>
+          <p class="eyebrow mono">06 · Antes y después</p>
+          <h2>Limpieza con IA</h2>
+          <p class="intro">Personas, objetos sueltos y hasta el reflejo de quien saca la foto.</p>
+        </div>
+        <div class="switch" role="group" aria-label="Ejemplos de esta slide">
+          <button type="button" aria-pressed="true" data-i="0"><span class="mono">01</span>Aeropuertos Argentina 2000</button>
+          <button type="button" aria-pressed="false" data-i="1"><span class="mono">02</span>Vallejos 2406</button>
+        </div>
+      </div>
+      <div class="pairs">
+        <article class="pair vert is-on">
+          <div class="media">
+            <div class="cmp" role="slider" tabindex="0" aria-label="Comparar antes y después: personas borradas, Aeropuertos Argentina 2000" aria-describedby="nota-4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal" style="--ar: 0.5">
+              <img class="antes" src="img/4-antes.webp" srcset="img/4-antes-sm.webp 400w, img/4-antes.webp 800w" sizes="(min-width: 900px) 28vw, 100vw" width="800" height="1600" loading="lazy" decoding="async" alt="Antes: la obra con operarios en la planta baja y el entrepiso">
+              <img class="despues" src="img/4-despues.webp" srcset="img/4-despues-sm.webp 400w, img/4-despues.webp 800w" sizes="(min-width: 900px) 28vw, 100vw" width="800" height="1600" loading="lazy" decoding="async" alt="Después: la obra sin los operarios">
+              <span class="linea" aria-hidden="true"></span>
+              <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="tag-c a mono" aria-hidden="true">Antes</span><span class="tag-c d mono" aria-hidden="true">Después</span>
+            </div>
+          </div>
+          <div class="info">
+            <p class="obra mono">Aeropuertos Argentina 2000</p>
+            <h3>Personas borradas</h3>
+            <p class="nota" id="nota-4">La IA detectó y borró 17 operarios de la planta baja y del entrepiso, y rellenó el fondo. En esta foto se subió la sensibilidad de detección (un ajuste por foto). Queda un operario muy chico detrás del vallado, a la derecha: es lo que se ve en la revisión humana.</p>
+            <p class="lbl mono">Qué se aplicó</p>
+            <ul class="pasos">
+              <li class="key">Borrado con IA de 17 personas</li><li>Verticales corregidas</li><li>Formato final 1:2</li><li>Balance de blancos</li><li>Sombras y altas luces</li><li>Contraste local</li><li>Look AG, apenas cálido</li><li>Enfoque y exportación</li>
+            </ul>
+            <p class="meta-p mono"><b>7,84 s</b> · Mismo encuadre</p>
+          </div>
+        </article>
+        <article class="pair vert">
+          <div class="media">
+            <div class="cmp" role="slider" tabindex="0" aria-label="Comparar antes y después: reflejo del fotógrafo borrado, Vallejos 2406" aria-describedby="nota-5" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal" style="--ar: 0.3963">
+              <img class="antes" src="img/5-antes.webp" srcset="img/5-antes-sm.webp 361w, img/5-antes.webp 722w" sizes="(min-width: 900px) 24vw, 100vw" width="722" height="1600" loading="lazy" decoding="async" alt="Antes: el baño con el reflejo de quien saca la foto en el espejo">
+              <img class="despues" src="img/5-despues.webp" srcset="img/5-despues-sm.webp 317w, img/5-despues.webp 634w" sizes="(min-width: 900px) 24vw, 100vw" width="634" height="1600" loading="lazy" decoding="async" alt="Después: el baño sin el reflejo, con el espejo reconstruido">
+              <span class="linea" aria-hidden="true"></span>
+              <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="tag-c a mono" aria-hidden="true">Antes</span><span class="tag-c d mono" aria-hidden="true">Después</span>
+            </div>
+          </div>
+          <div class="info">
+            <p class="obra mono">Vallejos 2406</p>
+            <h3>Reflejo del fotógrafo, fuera</h3>
+            <p class="nota" id="nota-5">El reflejo de quien sacaba la foto se borró del espejo. Lo que aparece en su lugar (puerta y estante) lo reconstruye la IA: es verosímil pero inventado, por eso cada foto pasa por revisión. Se conserva el baño completo.</p>
+            <p class="lbl mono">Qué se aplicó</p>
+            <ul class="pasos">
+              <li class="key">Borrado con IA de 1 persona</li><li class="key">Borrado con IA de 1 objeto suelto</li><li>Verticales corregidas</li><li>Balance de blancos</li><li>Exposición +0,5 EV</li><li>Sombras y altas luces</li><li>Contraste local</li><li>Look AG, apenas cálido</li><li>Enfoque y exportación</li>
+            </ul>
+            <p class="meta-p mono"><b>2,00 s</b> · Al enderezar cambia el encuadre</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · Antes y después: máscara a mano -->
+  <section class="slide ad" id="s7" aria-roledescription="slide" aria-label="7 de 12: Antes y después, sombra borrada">
+    <div class="wrap">
+      <div class="ad-head">
+        <div>
+          <p class="eyebrow mono">07 · Antes y después</p>
+          <h2>Lo que la IA no ve, lo marcamos</h2>
+          <p class="intro">Para los casos puntuales: se marca la zona a mano y el modelo hace el resto.</p>
+        </div>
+      </div>
+      <div class="pairs">
+        <article class="pair vert is-on">
+          <div class="media">
+            <div class="cmp" role="slider" tabindex="0" aria-label="Comparar antes y después: sombra borrada, Albanueva 57" aria-describedby="nota-6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal" style="--ar: 0.75">
+              <img class="antes" src="img/6-antes.webp" srcset="img/6-antes-sm.webp 600w, img/6-antes.webp 1200w" sizes="(min-width: 900px) 36vw, 100vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Antes: la pileta con la sombra del fotógrafo sobre la piedra">
+              <img class="despues" src="img/6-despues.webp" srcset="img/6-despues-sm.webp 600w, img/6-despues.webp 1200w" sizes="(min-width: 900px) 36vw, 100vw" width="1200" height="1600" loading="lazy" decoding="async" alt="Después: la pileta sin la sombra">
+              <span class="linea" aria-hidden="true"></span>
+              <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="tag-c a mono" aria-hidden="true">Antes</span><span class="tag-c d mono" aria-hidden="true">Después</span>
+            </div>
+          </div>
+          <div class="info">
+            <p class="obra mono">Albanueva 57</p>
+            <h3>Sombra borrada</h3>
+            <p class="nota" id="nota-6">La sombra del fotógrafo no es algo que la IA detecte sola: se marcó la zona a mano y el modelo la borró siguiendo las juntas de la piedra. El encuadre es el mismo: la sombra no se escondió recortando.</p>
+            <p class="lbl mono">Qué se aplicó</p>
+            <ul class="pasos">
+              <li class="key">Borrado con IA de una zona marcada a mano</li><li>Formato final 3:4</li><li>Balance de blancos</li><li>Exposición −0,2 EV</li><li>Sombras y altas luces</li><li>Contraste local</li><li>Look AG, apenas cálido</li><li>Enfoque y exportación</li>
+            </ul>
+            <p class="meta-p mono"><b>5,10 s</b> · Mismo encuadre</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · Antes y después: obra en curso -->
+  <section class="slide ad" id="s8" aria-roledescription="slide" aria-label="8 de 12: Antes y después, obra en curso">
+    <div class="wrap">
+      <div class="ad-head">
+        <div>
+          <p class="eyebrow mono">08 · Antes y después</p>
+          <h2>Obra en curso, con su gente</h2>
+          <p class="intro">No todo se borra: en las obras en ejecución, los operarios cuentan el trabajo.</p>
+        </div>
+      </div>
+      <div class="pairs">
+        <article class="pair vert is-on">
+          <div class="media">
+            <div class="cmp" role="slider" tabindex="0" aria-label="Comparar antes y después: obra en curso, Yacht 139" aria-describedby="nota-7" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal" style="--ar: 1.1603">
+              <img class="antes" src="img/7-antes.webp" srcset="img/7-antes-sm.webp 800w, img/7-antes.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Antes: el llenado de losa con operarios y la bomba de hormigón">
+              <img class="despues" src="img/7-despues.webp" srcset="img/7-despues-sm.webp 800w, img/7-despues.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1379" loading="lazy" decoding="async" alt="Después: la misma escena con verticales derechas y mejor color, con los operarios">
+              <span class="linea" aria-hidden="true"></span>
+              <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="tag-c a mono" aria-hidden="true">Antes</span><span class="tag-c d mono" aria-hidden="true">Después</span>
+            </div>
+          </div>
+          <div class="info">
+            <p class="obra mono">Yacht 139</p>
+            <h3>Se conservan los operarios</h3>
+            <p class="nota" id="nota-7">En las obras en curso se conservan los operarios a propósito: muestran el trabajo. Se corrigen verticales, color y luz sin borrar a nadie. Al enderezar se pierden bordes y el operario del extremo izquierdo queda cortado.</p>
+            <p class="lbl mono">Qué se aplicó</p>
+            <ul class="pasos">
+              <li class="key">Se conservan 8 operarios (obra en curso)</li><li>Verticales corregidas</li><li>Balance de blancos</li><li>Exposición −0,3 EV</li><li>Sombras y altas luces</li><li>Contraste local</li><li>Look AG, apenas cálido</li><li>Enfoque y exportación</li>
+            </ul>
+            <p class="meta-p mono"><b>3,16 s</b> · Al enderezar cambia el encuadre</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · Automático y a mano -->
+  <section class="slide" id="s9" aria-roledescription="slide" aria-label="9 de 12: Qué es automático y qué revisamos a mano">
+    <div class="wrap">
+      <p class="eyebrow mono">09 · Modelo y criterio</p>
+      <h2>Qué hace el modelo y qué revisamos a mano</h2>
+      <p class="intro">El modelo hace el trabajo pesado en todo el lote. El criterio lo ponemos nosotros, foto por foto.</p>
+      <div class="grid g2 split">
+        <article class="card lg hl">
+          <p class="tag mono">Automático · el modelo</p>
+          <h3>Lo hace solo, en todas las fotos</h3>
+          <ul class="checks">
+            <li>Ordena y nombra las fotos por obra y fecha.</li>
+            <li>Marca las movidas, quemadas o repetidas para descartarlas.</li>
+            <li>Detecta y borra personas y objetos sueltos. Si una persona ocupa mucho de la foto, avisa en vez de borrarla.</li>
+            <li>Endereza la foto y pone las verticales a plomo.</li>
+            <li>Corrige luz y color con el mismo look para toda la serie.</li>
+            <li>Reduce el ruido, enfoca y exporta en las medidas de la web.</li>
+          </ul>
+        </article>
+        <article class="card lg hand">
+          <p class="tag mono">A mano · nosotros</p>
+          <h3>Lo revisamos antes de publicar</h3>
+          <ul class="checks">
+            <li>Elegimos qué fotos van a la web, con sus favoritas.</li>
+            <li>Aprobamos cada foto en la hoja de antes y después.</li>
+            <li>Marcamos lo que la IA no reconoce: una sombra, cajas, desorden puntual.</li>
+            <li>Definimos qué se conserva, por obra o por foto, como los operarios de una obra en curso.</li>
+            <li>Ajustamos el encuadre cuando la corrección de perspectiva es muy fuerte.</li>
+            <li>Chequeamos que lo que la IA reconstruye, como un reflejo, se vea natural.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="rule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6.5v5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9v-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ninguna foto va a la web sin pasar por la revisión.</p>
+    </div>
+  </section>
+
+  <!-- 10 · Números -->
+  <section class="slide" id="s10" aria-roledescription="slide" aria-label="10 de 12: Números reales del lote">
+    <div class="wrap">
+      <p class="eyebrow mono">10 · Números reales</p>
+      <h2>La prueba con sus fotos</h2>
+      <p class="intro">Corrió sobre las 33 fotos sin retoque a mano: solo se marcó la sombra de la pileta y hubo dos ajustes de configuración.</p>
+      <div class="kpis">
+        <div class="kpi"><p class="k-l">Fotos procesadas</p><p class="k-v">33</p><p class="k-s">todo el lote</p></div>
+        <div class="kpi"><p class="k-l">Obras</p><p class="k-v">7</p><p class="k-s">terminadas y en curso</p></div>
+        <div class="kpi hl"><p class="k-l">Tiempo por foto</p><p class="k-v">3,78<small>s</small></p><p class="k-s">promedio del lote</p></div>
+        <div class="kpi"><p class="k-l">Lote completo</p><p class="k-v">124,6<small>s</small></p><p class="k-s">unos 2 minutos</p></div>
+      </div>
+      <div class="nums">
+        <div class="card lg">
+          <h3>Tiempo por foto en los ejemplos</h3>
+          <p class="sub-l">La nocturna es la que más tarda: lleva reducción de ruido.</p>
+          <div class="bars-box">
+          <ul class="bars" aria-label="Tiempo de edición de cada ejemplo, en segundos">
+            <li class="em"><span class="b-n">Noche recuperada</span><span class="b-t"><i style="--w: 97.5%"></i></span><span class="b-v">14,63 s</span></li>
+            <li><span class="b-n">Personas borradas</span><span class="b-t"><i style="--w: 52.3%"></i></span><span class="b-v">7,84 s</span></li>
+            <li><span class="b-n">Sombra borrada</span><span class="b-t"><i style="--w: 34%"></i></span><span class="b-v">5,10 s</span></li>
+            <li><span class="b-n">Obra en curso</span><span class="b-t"><i style="--w: 21.1%"></i></span><span class="b-v">3,16 s</span></li>
+            <li><span class="b-n">Verticales paralelas</span><span class="b-t"><i style="--w: 19%"></i></span><span class="b-v">2,85 s</span></li>
+            <li><span class="b-n">Reflejo del fotógrafo</span><span class="b-t"><i style="--w: 13.3%"></i></span><span class="b-v">2,00 s</span></li>
+            <li><span class="b-n">Color real</span><span class="b-t"><i style="--w: 11.8%"></i></span><span class="b-v">1,77 s</span></li>
+            <li><span class="b-n">Perspectiva extrema</span><span class="b-t"><i style="--w: 11.5%"></i></span><span class="b-v">1,72 s</span></li>
+          </ul>
+          <span class="avg" aria-hidden="true"><span class="mono"><em class="lg-only">Promedio del lote </em>3,78 s</span></span>
+          </div>
+        </div>
+        <div class="card lg">
+          <h3>Equipo</h3>
+          <p class="sub-l">Corre en nuestra computadora, no en un servicio externo.</p>
+          <dl class="equipo">
+            <div class="w2"><dt class="mono">Placa de video</dt><dd>NVIDIA GeForce RTX 5070 Ti</dd></div>
+            <div><dt class="mono">Carga de modelos</dt><dd>0,9 s <span>por lote</span></dd></div>
+            <div><dt class="mono">Detección</dt><dd>YOLO11x-seg <span>(Ultralytics)</span></dd></div>
+            <div><dt class="mono">Borrado</dt><dd>LaMa <span>(inpainting)</span></dd></div>
+            <div><dt class="mono">Reescalado</dt><dd>Real-ESRGAN</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · Qué necesitamos -->
+  <section class="slide" id="s11" aria-roledescription="slide" aria-label="11 de 12: Qué necesitamos del estudio">
+    <div class="wrap">
+      <p class="eyebrow mono">11 · Qué necesitamos</p>
+      <h2>Qué necesitamos del estudio</h2>
+      <p class="intro">Con esto el modelo corre sobre todo el material y nosotros revisamos.</p>
+      <div class="needs">
+        <article class="card lg">
+          <span class="num">01</span>
+          <h3>Los álbumes completos</h3>
+          <p>Todas las fotos de cada obra, en el archivo original del celular. Mejor sin pasar por WhatsApp, que las comprime.</p>
+        </article>
+        <article class="card lg">
+          <span class="num">02</span>
+          <h3>Las favoritas marcadas</h3>
+          <p>Las que sí o sí tienen que estar en cada obra. Nos guían para elegir la portada y el orden de la galería.</p>
+        </article>
+        <article class="card lg">
+          <span class="num">03</span>
+          <h3>Qué no tocar</h3>
+          <p>Por ejemplo, operarios que quieran mostrar en una obra en curso, o algo que parece desorden y es parte del trabajo.</p>
+        </article>
+        <article class="card lg">
+          <span class="num">04</span>
+          <h3>Las fotos profesionales</h3>
+          <p>Cuando estén las de las obras en ejecución, pasan por el mismo proceso para que todo quede parejo.</p>
+        </article>
+      </div>
+      <div class="drive">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <p>Todo por el Drive compartido, una carpeta por obra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · Cierre -->
+  <section class="slide" id="s12" aria-roledescription="slide" aria-label="12 de 12: Cierre">
+    <div class="wrap">
+      <div class="close">
+        <div>
+          <p class="eyebrow mono">12 · Cierre</p>
+          <h2>Las fotos editadas se cargan directo en la web</h2>
+          <p>El modelo entrega cada foto en las medidas de la web, con nombre por obra y en orden de fecha, más un listado listo para cargar. Las que aprobamos van directo a la galería de cada obra.</p>
+          <ol class="route">
+            <li><span>Drive</span></li>
+            <li><span>Modelo</span></li>
+            <li><span>Revisión</span></li>
+            <li><span>Web de AG</span></li>
+          </ol>
+          <div class="cta-actions">
+            <a class="btn" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6m0 0 5-5m-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver al proyecto</a>
+            <a class="btn btn-ghost" href="https://wa.me/5491130078640?text=Hola%20Ale%2C%20te%20escribo%20por%20la%20edici%C3%B3n%20de%20fotos%20de%20AG%20Estudio." target="_blank" rel="noopener">Escribime</a>
+          </div>
+        </div>
+        <figure class="mosaic-wrap">
+          <div class="mosaic">
+            <div class="t"><img src="img/1-despues-sm.webp" width="800" height="363" loading="lazy" decoding="async" alt="Después: San Isidro Labrador 495"><span class="mono">San Isidro</span></div>
+            <div class="t"><img src="img/7-despues-sm.webp" width="800" height="689" loading="lazy" decoding="async" alt="Después: Yacht 139, obra en curso"><span class="mono">Yacht 139</span></div>
+            <div class="t tall"><img src="img/4-despues-sm.webp" width="400" height="800" loading="lazy" decoding="async" alt="Después: Aeropuertos Argentina 2000"><span class="mono">AA2000</span></div>
+            <div class="t"><img src="img/2-despues-sm.webp" width="800" height="352" loading="lazy" decoding="async" alt="Después: Albanueva 57"><span class="mono">Albanueva 57</span></div>
+            <div class="t"><img src="img/3-despues-sm.webp" width="800" height="359" loading="lazy" decoding="async" alt="Después: San Isidro Labrador 495 de noche"><span class="mono">San Isidro, noche</span></div>
+          </div>
+          <figcaption>Así se ven juntas: fotos de cuatro obras, todas salidas del modelo.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
 </main>
-<footer class="w">chichalabs · propuesta n.º 24 · ag estudio</footer>
+
+<nav class="deck-nav" aria-label="Navegación de la presentación">
+  <div class="wrap">
+    <button class="nav-btn prev" type="button" aria-label="Slide anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Anterior</span></button>
+    <div class="segs" role="group" aria-label="Ir a una slide"></div>
+    <span class="count mono" aria-live="polite"><b>01</b> / 12</span>
+    <button class="nav-btn next" type="button" aria-label="Slide siguiente"><span>Siguiente</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</nav>
+
 <script>
-document.querySelectorAll('.cmp').forEach(c=>{const i=c.querySelector('input');const u=()=>c.style.setProperty('--p',i.value+'%');i.addEventListener('input',u);u();});
+(function () {
+  var root = document.documentElement;
+  var mq = window.matchMedia('(min-width: 1100px) and (min-height: 700px)');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length;
+  var cur = 0;
+  var prevBtn = document.querySelector('.deck-nav .prev');
+  var nextBtn = document.querySelector('.deck-nav .next');
+  var segsBox = document.querySelector('.deck-nav .segs');
+  var count = document.querySelector('.deck-nav .count');
+  var bar = document.querySelector('.scroll-progress');
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var titleOf = function (s) { return s.getAttribute('aria-label').replace(/^\d+ de \d+: /, ''); };
+
+  /* ── Comparadores antes/después ── */
+  function Comparador(el) {
+    var p = 50, tocado = false, anim = 0;
+    function set(v) {
+      p = Math.max(0, Math.min(100, v));
+      el.style.setProperty('--p', p + '%');
+      var r = Math.round(p);
+      el.setAttribute('aria-valuenow', r);
+      el.setAttribute('aria-valuetext', 'Línea al ' + r + ' %: antes a la izquierda, después a la derecha');
+      el.classList.toggle('lo', p < 14);
+      el.classList.toggle('hi', p > 86);
+    }
+    function user(v) { tocado = true; if (anim) cancelAnimationFrame(anim); anim = 0; set(v); }
+    function desde(e) { var r = el.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
+    // Mouse: la línea salta al punto y se arrastra. Touch: solo con un gesto
+    // horizontal o un toque, así el scroll vertical sobre la foto no la mueve.
+    var arrastrando = false, x0 = 0, y0 = 0;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault(); // sin foco con el mouse: las flechas siguen pasando slides
+      x0 = e.clientX; y0 = e.clientY;
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      if (e.pointerType === 'touch') { arrastrando = 'pend'; return; }
+      arrastrando = true; el.classList.add('dragging');
+      user(desde(e));
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (arrastrando === 'pend') {
+        var dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0);
+        if (dx > 6 && dx > dy) { arrastrando = true; el.classList.add('dragging'); } else return;
+      }
+      if (arrastrando) user(desde(e));
+    });
+    function fin() { arrastrando = false; el.classList.remove('dragging'); }
+    el.addEventListener('pointerup', function (e) { if (arrastrando === 'pend') user(desde(e)); fin(); });
+    el.addEventListener('pointercancel', fin);
+    el.addEventListener('lostpointercapture', fin);
+    el.addEventListener('keydown', function (e) {
+      var paso = e.shiftKey ? 10 : 5, k = e.key, v = null;
+      if (k === 'ArrowLeft' || k === 'ArrowDown') v = p - paso;
+      else if (k === 'ArrowRight' || k === 'ArrowUp') v = p + paso;
+      else if (k === 'PageDown') v = p - 10;
+      else if (k === 'PageUp') v = p + 10;
+      else if (k === 'Home') v = 0;
+      else if (k === 'End') v = 100;
+      else if (k === 'Escape') { el.blur(); e.stopPropagation(); return; }
+      if (v === null) return;
+      e.preventDefault(); e.stopPropagation();
+      user(v);
+    });
+    set(50);
+    // Pista: la línea se mueve una vez sola para mostrar que se puede arrastrar.
+    this.pista = function () {
+      if (tocado || el.dataset.pista || reduced.matches) return;
+      el.dataset.pista = '1';
+      var t0 = null, dur = 1700;
+      function paso(t) {
+        if (tocado) return;
+        if (t0 === null) t0 = t;
+        var x = Math.min(1, (t - t0) / dur);
+        set(50 - 17 * Math.sin(x * Math.PI * 2) * (1 - 0.25 * x));
+        if (x < 1) anim = requestAnimationFrame(paso); else { anim = 0; set(50); }
+      }
+      setTimeout(function () { if (!tocado) anim = requestAnimationFrame(paso); }, 450);
+    };
+  }
+  var comps = new Map();
+  document.querySelectorAll('.cmp').forEach(function (el) { comps.set(el, new Comparador(el)); });
+  function pista(scope) { if (!scope) return; var c = scope.querySelector('.cmp'); if (c && comps.get(c)) comps.get(c).pista(); }
+
+  /* ── Ejemplos dentro de una slide (botones 01 / 02) ── */
+  function ejemplo(slide, i) {
+    var pairs = slide.querySelectorAll('.pair');
+    if (pairs.length < 2) return;
+    i = Math.max(0, Math.min(pairs.length - 1, i));
+    slide.dataset.ej = i;
+    pairs.forEach(function (pr, k) {
+      pr.classList.toggle('is-on', k === i);
+      if (root.classList.contains('is-deck')) pr.toggleAttribute('inert', k !== i); else pr.removeAttribute('inert');
+    });
+    slide.querySelectorAll('.switch button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    if (root.classList.contains('is-deck')) pista(pairs[i]);
+  }
+  slides.forEach(function (s) {
+    s.querySelectorAll('.switch button').forEach(function (b) {
+      b.addEventListener('click', function () { ejemplo(s, +b.dataset.i); });
+    });
+  });
+  var nEj = function (s) { return s.querySelectorAll('.pair').length; };
+  var ejAct = function (s) { return +(s.dataset.ej || 0); };
+
+  /* ── Deck ── */
+  var segs = slides.map(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'seg';
+    b.setAttribute('aria-label', 'Ir a la slide ' + (i + 1) + ': ' + titleOf(s));
+    b.addEventListener('click', function () { ir(i); });
+    segsBox.appendChild(b);
+    return b;
+  });
+
+  function ir(i, desde) {
+    i = Math.max(0, Math.min(N - 1, i));
+    var deck = root.classList.contains('is-deck');
+    if (deck && nEj(slides[i]) > 1) ejemplo(slides[i], desde === 'atras' ? nEj(slides[i]) - 1 : (desde === 'adelante' ? 0 : ejAct(slides[i])));
+    cur = i;
+    slides.forEach(function (s, k) {
+      s.classList.toggle('is-active', k === i);
+      s.classList.toggle('is-past', k < i);
+      if (deck) s.toggleAttribute('inert', k !== i); else s.removeAttribute('inert');
+    });
+    segs.forEach(function (b, k) {
+      b.classList.toggle('done', k < i);
+      if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    count.innerHTML = '<b>' + pad(i + 1) + '</b> / ' + N;
+    prevBtn.disabled = i === 0 && ejAct(slides[i]) === 0;
+    nextBtn.disabled = i === N - 1;
+    if (deck) {
+      if (history.replaceState) history.replaceState(null, '', '#s' + (i + 1));
+      var on = slides[i].querySelector('.pair.is-on') || slides[i];
+      pista(on);
+    }
+  }
+  function siguiente() {
+    var s = slides[cur];
+    if (nEj(s) > 1 && ejAct(s) < nEj(s) - 1) { ejemplo(s, ejAct(s) + 1); prevBtn.disabled = false; return; }
+    if (cur < N - 1) ir(cur + 1, 'adelante');
+  }
+  function anterior() {
+    var s = slides[cur];
+    if (nEj(s) > 1 && ejAct(s) > 0) { ejemplo(s, ejAct(s) - 1); prevBtn.disabled = cur === 0 && ejAct(s) === 0; return; }
+    if (cur > 0) ir(cur - 1, 'atras');
+  }
+  prevBtn.addEventListener('click', anterior);
+  nextBtn.addEventListener('click', siguiente);
+
+  document.addEventListener('keydown', function (e) {
+    if (!root.classList.contains('is-deck') || e.defaultPrevented) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    var k = e.key;
+    var enBoton = tag === 'BUTTON' || tag === 'A';
+    if (k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown' || (k === ' ' && !enBoton && !e.shiftKey)) { e.preventDefault(); siguiente(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || (k === ' ' && !enBoton && e.shiftKey)) { e.preventDefault(); anterior(); }
+    else if (k === 'Home') { e.preventDefault(); ir(0); }
+    else if (k === 'End') { e.preventDefault(); ir(N - 1); }
+  });
+
+  function desdeHash() {
+    var m = /^#s(\d+)$/.exec(location.hash);
+    return m ? Math.max(0, Math.min(N - 1, +m[1] - 1)) : null;
+  }
+  window.addEventListener('hashchange', function () {
+    if (!root.classList.contains('is-deck')) return;
+    var h = desdeHash(); if (h !== null && h !== cur) ir(h);
+  });
+
+  /* ── Modo scroll: progreso y pistas al entrar en pantalla ── */
+  function progreso() {
+    if (root.classList.contains('is-deck')) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+  }
+  window.addEventListener('scroll', progreso, { passive: true });
+  window.addEventListener('resize', progreso);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && !root.classList.contains('is-deck')) { var c = comps.get(en.target); if (c) c.pista(); }
+      });
+    }, { threshold: 0.6 });
+    comps.forEach(function (c, el) { io.observe(el); });
+  }
+
+  /* ── Cambio de modo (rotar la tablet, achicar la ventana) ── */
+  function modo(inicial) {
+    var deck = mq.matches;
+    var antes = root.classList.contains('is-deck');
+    if (!inicial && deck === antes) return;
+    if (deck) {
+      var i = inicial ? desdeHash() : null;
+      if (i === null) {
+        // la slide que estaba más a la vista en el scroll
+        i = 0; var mejor = Infinity;
+        slides.forEach(function (s, k) { var d = Math.abs(s.getBoundingClientRect().top); if (d < mejor) { mejor = d; i = k; } });
+        if (inicial) i = 0;
+      }
+      root.classList.add('is-deck');
+      ir(i);
+    } else {
+      root.classList.remove('is-deck');
+      slides.forEach(function (s) { s.removeAttribute('inert'); s.querySelectorAll('.pair').forEach(function (p) { p.removeAttribute('inert'); }); });
+      if (!inicial) slides[cur].scrollIntoView();
+      progreso();
+    }
+  }
+  if (mq.addEventListener) mq.addEventListener('change', function () { modo(false); }); else if (mq.addListener) mq.addListener(function () { modo(false); });
+  modo(true);
+})();
 </script>
-</body></html>
+
+</body>
+</html>

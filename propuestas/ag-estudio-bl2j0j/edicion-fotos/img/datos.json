@@ -1,121 +1,305 @@
 {
- "fotos": [
-  {
-   "n": 1,
-   "obra": "yacht-139",
-   "archivo": "IMG20250409162231.heic",
-   "pasos": [
-    "orientación",
-    "balance de blancos",
-    "exposición",
-    "contraste local",
-    "color",
-    "enfoque"
-   ],
-   "s": 1.35
+  "global": {
+    "fotos_procesadas": 33,
+    "obras": 7,
+    "tiempo_total_s": 124.6,
+    "tiempo_por_foto_s": 3.78,
+    "carga_modelos_s": 0.9,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "generado": "2026-12-22T15:01:54",
+    "etapas": [
+      {
+        "id": "ingesta",
+        "nombre": "Ingesta",
+        "detalle": "Lee HEIC y JPG del celular, corrige la orientacion, pasa el color a sRGB y toma la fecha de la foto."
+      },
+      {
+        "id": "calidad",
+        "nombre": "Control de calidad",
+        "detalle": "Mide nitidez, exposicion y recortes de luz; detecta duplicados. Arma un reporte para descartar las que no sirven."
+      },
+      {
+        "id": "limpieza",
+        "nombre": "Limpieza con IA",
+        "detalle": "Detecta personas y objetos sueltos (YOLO11-seg) y los borra con inpainting (LaMa) en la GPU. En obras en curso se pueden conservar los operarios."
+      },
+      {
+        "id": "geometria",
+        "nombre": "Verticales y encuadre",
+        "detalle": "Endereza la foto y lleva las verticales a paralelo (perspectiva de dos puntos, como en fotografia de arquitectura). Recorte limpio al formato de la web."
+      },
+      {
+        "id": "tono",
+        "nombre": "Tono y color",
+        "detalle": "Balance de blancos, exposicion, rescate de sombras y luces, contraste local y un look comun: natural, limpio, apenas calido."
+      },
+      {
+        "id": "mejora",
+        "nombre": "Mejora",
+        "detalle": "Reduccion de ruido en fotos nocturnas, reescalado con IA (Real-ESRGAN) si la foto es chica y enfoque para pantalla."
+      },
+      {
+        "id": "exportacion",
+        "nombre": "Exportacion",
+        "detalle": "Master JPG + WebP de 2000 y 900 px con nombres ordenados por obra y un manifiesto listo para cargar en la web."
+      },
+      {
+        "id": "revision",
+        "nombre": "Revision humana",
+        "detalle": "Hoja de antes/despues para aprobar foto por foto antes de publicar."
+      }
+    ],
+    "modelos": {
+      "deteccion": "YOLO11x-seg (Ultralytics)",
+      "borrado": "LaMa big-lama (inpainting)",
+      "reescalado": "Real-ESRGAN x4plus (via spandrel)"
+    },
+    "nota_comparacion": "El 'antes' es la foto original, solo orientada y redimensionada. Cuando la edicion recorta (verticales o formato), el 'despues' tiene otro encuadre: mismo_encuadre=false."
   },
-  {
-   "n": 2,
-   "obra": "yacht-139",
-   "archivo": "IMG20251009094416.jpg",
-   "pasos": [
-    "orientación",
-    "balance de blancos",
-    "exposición",
-    "contraste local",
-    "color",
-    "enfoque"
-   ],
-   "s": 0.83
-  },
-  {
-   "n": 3,
-   "obra": "yacht-139",
-   "archivo": "IMG_20261211_093825475.jpg",
-   "pasos": [
-    "orientación",
-    "balance de blancos",
-    "exposición",
-    "contraste local",
-    "color",
-    "enfoque"
-   ],
-   "s": 0.88
-  },
-  {
-   "n": 4,
-   "obra": "lexus",
-   "archivo": "IMG_20181205_190502.jpg",
-   "pasos": [
-    "orientación",
-    "enderezado +4.2°",
-    "balance de blancos",
-    "exposición",
-    "contraste local",
-    "color",
-    "enfoque"
-   ],
-   "s": 0.74
-  },
-  {
-   "n": 5,
-   "obra": "aeropuerto-aa2000",
-   "archivo": "IMG_20190924_205044_936.jpg",
-   "pasos": [
-    "orientación",
-    "balance de blancos",
-    "exposición",
-    "contraste local",
-    "color",
-    "reducción de ruido",
-    "enfoque"
-   ],
-   "s": 1.88
-  },
-  {
-   "n": 6,
-   "obra": "vallejos-2406",
-   "archivo": "IMG20260514143328.jpg",
-   "pasos": [
-    "orientación",
-    "enderezado -4.6°",
-    "balance de blancos",
-    "exposición",
-    "contraste local",
-    "color",
-    "enfoque"
-   ],
-   "s": 0.47
-  },
-  {
-   "n": 7,
-   "obra": "san-isidro-labrador-495",
-   "archivo": "IMG20240802231134.heic",
-   "pasos": [
-    "orientación",
-    "balance de blancos",
-    "exposición",
-    "contraste local",
-    "color",
-    "reducción de ruido",
-    "enfoque"
-   ],
-   "s": 0.78
-  },
-  {
-   "n": 8,
-   "obra": "albanueva-58",
-   "archivo": "IMG20250123093841.heic",
-   "pasos": [
-    "orientación",
-    "balance de blancos",
-    "exposición",
-    "contraste local",
-    "color",
-    "enfoque"
-   ],
-   "s": 0.66
-  }
- ],
- "tiempo_total_s": 7.6
+  "pares": [
+    {
+      "n": 1,
+      "id": "san-isidro-labrador-495-03",
+      "obra": "san-isidro-labrador-495",
+      "archivo_original": "IMG20241004144656.heic",
+      "titulo_corto": "Verticales paralelas",
+      "pasos_aplicados": [
+        "Verticales corregidas y foto enderezada",
+        "Sin recorte extra de formato",
+        "Balance de blancos",
+        "Exposicion -0.3 EV",
+        "Rescate de sombras y altas luces",
+        "Contraste local (CLAHE)",
+        "Look AG: color natural, apenas calido",
+        "Enfoque y exportacion web"
+      ],
+      "nota": "La camara estaba inclinada hacia arriba y la casa 'se caia' hacia atras. El modelo detecta las aristas verticales y las endereza con una homografia, como un fotografo de arquitectura. Se pierde solo un 5 % de bordes; las paredes blancas siguen blancas.",
+      "antes": {
+        "archivo": "1-antes.webp",
+        "ancho": 1600,
+        "alto": 716
+      },
+      "despues": {
+        "archivo": "1-despues.webp",
+        "ancho": 1600,
+        "alto": 726
+      },
+      "mismo_encuadre": false,
+      "tiempo_s": 2.85
+    },
+    {
+      "n": 2,
+      "id": "albanueva-57-01",
+      "obra": "albanueva-57",
+      "archivo_original": "IMG20240312165230.heic",
+      "titulo_corto": "Color real, sin filtro",
+      "pasos_aplicados": [
+        "Verticales corregidas y foto enderezada",
+        "Sin recorte extra de formato",
+        "Balance de blancos",
+        "Exposicion -0.1 EV",
+        "Rescate de sombras y altas luces",
+        "Contraste local (CLAHE)",
+        "Look AG: color natural, apenas calido",
+        "Enfoque y exportacion web"
+      ],
+      "nota": "La foto del celular tenia una dominante amarilla-naranja de la luz artificial. El balance de blancos devuelve el blanco a paredes y techo sin enfriar la madera, y las verticales del gran angular quedan derechas.",
+      "antes": {
+        "archivo": "2-antes.webp",
+        "ancho": 1600,
+        "alto": 722
+      },
+      "despues": {
+        "archivo": "2-despues.webp",
+        "ancho": 1600,
+        "alto": 705
+      },
+      "mismo_encuadre": false,
+      "tiempo_s": 1.77
+    },
+    {
+      "n": 3,
+      "id": "san-isidro-labrador-495-02",
+      "obra": "san-isidro-labrador-495",
+      "archivo_original": "IMG20240802231134.heic",
+      "titulo_corto": "Noche recuperada",
+      "pasos_aplicados": [
+        "Verticales corregidas y foto enderezada",
+        "Sin recorte extra de formato",
+        "Balance de blancos",
+        "Exposicion +1.3 EV",
+        "Rescate de sombras y altas luces",
+        "Contraste local (CLAHE)",
+        "Look AG: color natural, apenas calido",
+        "Reduccion de ruido",
+        "Enfoque y exportacion web"
+      ],
+      "nota": "Foto nocturna oscura: se sube la exposicion cuidando las luces, se reduce el ruido y se mantiene el negro del cielo para que siga siendo una foto de noche.",
+      "antes": {
+        "archivo": "3-antes.webp",
+        "ancho": 1600,
+        "alto": 716
+      },
+      "despues": {
+        "archivo": "3-despues.webp",
+        "ancho": 1600,
+        "alto": 719
+      },
+      "mismo_encuadre": true,
+      "tiempo_s": 14.63
+    },
+    {
+      "n": 4,
+      "id": "aeropuerto-aa2000-01",
+      "obra": "aeropuerto-aa2000",
+      "archivo_original": "IMG_20190924_145727.jpg",
+      "titulo_corto": "Personas borradas",
+      "pasos_aplicados": [
+        "Borrado con IA de 17 personas",
+        "Verticales corregidas y foto enderezada",
+        "Formato final 1:2",
+        "Balance de blancos",
+        "Rescate de sombras y altas luces",
+        "Contraste local (CLAHE)",
+        "Look AG: color natural, apenas calido",
+        "Enfoque y exportacion web"
+      ],
+      "nota": "La IA detecto y borro 17 operarios de la planta baja y del entrepiso; LaMa rellena el fondo. En esta foto se subio la sensibilidad de deteccion (ajuste por foto). Queda un operario muy chico detras del vallado, a la derecha: es el tipo de cosa que se ve en la revision humana.",
+      "antes": {
+        "archivo": "4-antes.webp",
+        "ancho": 800,
+        "alto": 1600
+      },
+      "despues": {
+        "archivo": "4-despues.webp",
+        "ancho": 800,
+        "alto": 1600
+      },
+      "mismo_encuadre": true,
+      "tiempo_s": 7.84
+    },
+    {
+      "n": 5,
+      "id": "vallejos-2406-03",
+      "obra": "vallejos-2406",
+      "archivo_original": "IMG20260514183415.jpg",
+      "titulo_corto": "Reflejo del fotografo, fuera",
+      "pasos_aplicados": [
+        "Borrado con IA de 1 persona",
+        "Borrado con IA de 1 objeto suelto",
+        "Verticales corregidas y foto enderezada",
+        "Sin recorte extra de formato",
+        "Balance de blancos",
+        "Exposicion +0.5 EV",
+        "Rescate de sombras y altas luces",
+        "Contraste local (CLAHE)",
+        "Look AG: color natural, apenas calido",
+        "Enfoque y exportacion web"
+      ],
+      "nota": "El reflejo de quien sacaba la foto se borro del espejo. Lo que aparece en su lugar (puerta y estante) lo reconstruye la IA: es verosimil pero inventado, por eso cada foto pasa por revision. Se conserva el encuadre completo del bano.",
+      "antes": {
+        "archivo": "5-antes.webp",
+        "ancho": 722,
+        "alto": 1600
+      },
+      "despues": {
+        "archivo": "5-despues.webp",
+        "ancho": 634,
+        "alto": 1600
+      },
+      "mismo_encuadre": false,
+      "tiempo_s": 2.0
+    },
+    {
+      "n": 6,
+      "id": "albanueva-57-03",
+      "obra": "albanueva-57",
+      "archivo_original": "IMG20250401151554.heic",
+      "titulo_corto": "Sombra borrada",
+      "pasos_aplicados": [
+        "Borrado con IA de una zona marcada a mano",
+        "Formato final 3:4",
+        "Balance de blancos",
+        "Exposicion -0.2 EV",
+        "Rescate de sombras y altas luces",
+        "Contraste local (CLAHE)",
+        "Look AG: color natural, apenas calido",
+        "Enfoque y exportacion web"
+      ],
+      "nota": "La sombra del fotografo no es algo que la IA detecte sola: se marco la zona a mano (mascara) y el modelo la borro siguiendo las juntas de la piedra. Asi se resuelven los casos puntuales. El encuadre es el mismo, la sombra no se escondio recortando.",
+      "antes": {
+        "archivo": "6-antes.webp",
+        "ancho": 1200,
+        "alto": 1600
+      },
+      "despues": {
+        "archivo": "6-despues.webp",
+        "ancho": 1200,
+        "alto": 1600
+      },
+      "mismo_encuadre": true,
+      "tiempo_s": 5.1
+    },
+    {
+      "n": 7,
+      "id": "yacht-139-03",
+      "obra": "yacht-139",
+      "archivo_original": "IMG20250409162231.heic",
+      "titulo_corto": "Obra en curso, con su gente",
+      "pasos_aplicados": [
+        "Se conservan 8 operarios (obra en curso)",
+        "Verticales corregidas y foto enderezada",
+        "Sin recorte extra de formato",
+        "Balance de blancos",
+        "Exposicion -0.3 EV",
+        "Rescate de sombras y altas luces",
+        "Contraste local (CLAHE)",
+        "Look AG: color natural, apenas calido",
+        "Enfoque y exportacion web"
+      ],
+      "nota": "En las obras en curso se conservan los operarios a proposito: muestran el trabajo. Se corrigen verticales, color y luz, sin borrar a nadie. Al enderezar se pierden los bordes: el operario del extremo izquierdo queda cortado.",
+      "antes": {
+        "archivo": "7-antes.webp",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      "despues": {
+        "archivo": "7-despues.webp",
+        "ancho": 1600,
+        "alto": 1379
+      },
+      "mismo_encuadre": false,
+      "tiempo_s": 3.16
+    },
+    {
+      "n": 8,
+      "id": "yacht-139-05",
+      "obra": "yacht-139",
+      "archivo_original": "IMG20250723091505.jpg",
+      "titulo_corto": "Perspectiva extrema, a plomo",
+      "pasos_aplicados": [
+        "Verticales corregidas y foto enderezada",
+        "Formato final 2:1",
+        "Balance de blancos",
+        "Exposicion -0.2 EV",
+        "Rescate de sombras y altas luces",
+        "Contraste local (CLAHE)",
+        "Look AG: color natural, apenas calido",
+        "Enfoque y exportacion web"
+      ],
+      "nota": "Foto tomada desde abajo con la camara muy inclinada: el edificio parecia caerse hacia atras. El modelo lleva los puntales y la losa a plomo. Es una correccion fuerte: se conserva el 76 % de la foto, por eso el modelo mide cuanto se pierde y, si es demasiado, corrige solo en parte y avisa.",
+      "antes": {
+        "archivo": "8-antes.webp",
+        "ancho": 1600,
+        "alto": 722
+      },
+      "despues": {
+        "archivo": "8-despues.webp",
+        "ancho": 1600,
+        "alto": 800
+      },
+      "mismo_encuadre": false,
+      "tiempo_s": 1.72
+    }
+  ]
 }
