@@ -1,0 +1,121 @@
+{
+ "fotos": [
+  {
+   "n": 1,
+   "obra": "yacht-139",
+   "archivo": "IMG20250409162231.heic",
+   "pasos": [
+    "orientación",
+    "balance de blancos",
+    "exposición",
+    "contraste local",
+    "color",
+    "enfoque"
+   ],
+   "s": 1.35
+  },
+  {
+   "n": 2,
+   "obra": "yacht-139",
+   "archivo": "IMG20251009094416.jpg",
+   "pasos": [
+    "orientación",
+    "balance de blancos",
+    "exposición",
+    "contraste local",
+    "color",
+    "enfoque"
+   ],
+   "s": 0.83
+  },
+  {
+   "n": 3,
+   "obra": "yacht-139",
+   "archivo": "IMG_20261211_093825475.jpg",
+   "pasos": [
+    "orientación",
+    "balance de blancos",
+    "exposición",
+    "contraste local",
+    "color",
+    "enfoque"
+   ],
+   "s": 0.88
+  },
+  {
+   "n": 4,
+   "obra": "lexus",
+   "archivo": "IMG_20181205_190502.jpg",
+   "pasos": [
+    "orientación",
+    "enderezado +4.2°",
+    "balance de blancos",
+    "exposición",
+    "contraste local",
+    "color",
+    "enfoque"
+   ],
+   "s": 0.74
+  },
+  {
+   "n": 5,
+   "obra": "aeropuerto-aa2000",
+   "archivo": "IMG_20190924_205044_936.jpg",
+   "pasos": [
+    "orientación",
+    "balance de blancos",
+    "exposición",
+    "contraste local",
+    "color",
+    "reducción de ruido",
+    "enfoque"
+   ],
+   "s": 1.88
+  },
+  {
+   "n": 6,
+   "obra": "vallejos-2406",
+   "archivo": "IMG20260514143328.jpg",
+   "pasos": [
+    "orientación",
+    "enderezado -4.6°",
+    "balance de blancos",
+    "exposición",
+    "contraste local",
+    "color",
+    "enfoque"
+   ],
+   "s": 0.47
+  },
+  {
+   "n": 7,
+   "obra": "san-isidro-labrador-495",
+   "archivo": "IMG20240802231134.heic",
+   "pasos": [
+    "orientación",
+    "balance de blancos",
+    "exposición",
+    "contraste local",
+    "color",
+    "reducción de ruido",
+    "enfoque"
+   ],
+   "s": 0.78
+  },
+  {
+   "n": 8,
+   "obra": "albanueva-58",
+   "archivo": "IMG20250123093841.heic",
+   "pasos": [
+    "orientación",
+    "balance de blancos",
+    "exposición",
+    "contraste local",
+    "color",
+    "enfoque"
+   ],
+   "s": 0.66
+  }
+ ],
+ "tiempo_total_s": 7.6
+}
